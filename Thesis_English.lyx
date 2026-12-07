@@ -1,5 +1,5 @@
-#LyX 2.4 created this file. For more info see https://www.lyx.org/
-\lyxformat 620
+#LyX 2.5 created this file. For more info see https://www.lyx.org/
+\lyxformat 643
 \begin_document
 \begin_header
 \save_transient_properties true
@@ -7,7 +7,6 @@
 \textclass report
 \begin_preamble
 \PassOptionsToPackage{hyphens}{url}
-
 \usepackage{pdflscape}
 \usepackage{multicol}
 \usepackage{appendix}
@@ -24,41 +23,32 @@
 \usepackage{chngcntr}
 \usepackage{realboxes}
 \usepackage{xpatch}
-
 \DeclareCaptionFont{white}{\color{white}}
 \DeclareCaptionFormat{listing}{\colorbox{gray}{\parbox{\linewidth}{#1#2#3}}}
 \captionsetup[lstlisting]{format=listing,labelfont=white,textfont=white}
-
 %Improve the appearance of references to subcaption
 \renewcommand\thesubfigure{(\alph{subfigure})}
-
 %To use symbols for footnotes
 %\renewcommand{\thefootnote}{\fnsymbol{footnote}}
 %To reset footnote numbering every page
 \counterwithin*{footnote}{page}
-
 %%Redefine the plain page style to avoid violating it at every \chapter{} command
 %\fancypagestyle{plain}{%
 %\fancyhf{} % clear all header and footer fields
 %\renewcommand{\headrulewidth}{0pt}
 %\renewcommand{\footrulewidth}{0pt}}
-
 \allowdisplaybreaks
-
 % for correct jump positions whe clicking on a link to a float
 \usepackage[figure]{hypcap}
-
 % used to have extra space in table cells
 \@ifundefined{extrarowheight}
  {\usepackage{array}}{}
 \setlength{\extrarowheight}{2pt}
-
 % workaround for a makeindex bug,
 % see sec. "Index Entry Order"
 % only uncomment this when you are using makindex
-%\let\OrgIndex\index 
+%\let\OrgIndex\index
 %\renewcommand*{\index}[1]{\OrgIndex{#1}}
-
 \newcommand*{\blankpage}{%
   \begin{otherlanguage}{english}
     \vspace*{\fill}
@@ -71,18 +61,14 @@
   \end{otherlanguage}
   \clearpage
 }
-
 \newcommand*\plainClearToLeftPage{%
   \clearpage
   \ifodd\value{page}
-
     \vspace*{\fill}
 %    \hfill
     \vspace{\fill}
-
   \fi
 }
-
 %A more complex version that supports two-column
 %\makeatletter
 %\newcommand*{\cleartoleftpage}{%
@@ -97,7 +83,6 @@
 %  \fi
 %}
 %\makeatother
-
 \makeatletter
 \renewcommand*\cleardoublepage{\clearpage%
     \if@twoside
@@ -107,7 +92,6 @@
     \fi
 }
 \makeatother
-
 \makeatletter % Redefinition of Description List Items source: http://tex.stackexchange.com/a/1248/13552
 \let\orgdescriptionlabel\descriptionlabel
 \renewcommand*{\descriptionlabel}[1]{%
@@ -120,15 +104,11 @@
   \orgdescriptionlabel{#1}%
 }
 \makeatother
-
 \let\mySection\section\renewcommand{\section}{\suppressfloats[t]\mySection}
-
 \let\mySubSection\subsection\renewcommand{\subsection}{\suppressfloats[t]\mySubSection}
-
 \makeatletter
 \xpretocmd\lstinline{\Colorbox{lightgray}\bgroup\appto\lst@DeInit{\egroup}}{}{}
 \makeatother
-
 %To organize the nomenclature in two columns
 \renewcommand*\nompreamble{
 \setlength{\columnsep}{15mm}
@@ -203,11 +183,19 @@ enumitem
 \use_indices false
 \paperorientation portrait
 \suppress_date false
-\justification true
-\use_refstyle 1
+\justification default
+\crossref_package refstyle
 \use_formatted_ref 0
 \use_minted 0
 \use_lineno 0
+\backgroundcolor none
+\fontcolor none
+\notefontcolor lightgray
+\boxbgcolor red
+\table_border_color default
+\table_odd_row_color default
+\table_even_row_color default
+\table_alt_row_colors_start 1
 \branch Arabic
 \selected 0
 \filename_suffix 0
@@ -248,6 +236,7 @@ enumitem
 \html_be_strict false
 \docbook_table_output 0
 \docbook_mathml_prefix 1
+\docbook_mathml_version 0
 \end_header
 
 \begin_body
@@ -257,7 +246,6 @@ enumitem
 status open
 
 \begin_layout Plain Layout
-
 
 \backslash
 begin{titlepage}
@@ -271,7 +259,7 @@ begin{titlepage}
 \begin_layout Standard
 \begin_inset Graphics
 	filename FE-Logo.png
-	special height=3cm
+	height 3cm
 
 \end_inset
 
@@ -282,7 +270,7 @@ begin{titlepage}
 
 \begin_inset Graphics
 	filename CU-Pharonic Logo2.png
-	special height=3cm
+	height 3cm
 
 \end_inset
 
@@ -295,7 +283,6 @@ begin{titlepage}
 status open
 
 \begin_layout Plain Layout
-
 
 \backslash
 begin{centering}%
@@ -451,7 +438,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 par
 \backslash
@@ -468,7 +454,6 @@ end{centering}
 status open
 
 \begin_layout Plain Layout
-
 
 \backslash
 end{titlepage}
@@ -503,7 +488,6 @@ literal "true"
 status open
 
 \begin_layout Plain Layout
-
 
 \backslash
 begin{centering}%
@@ -662,7 +646,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 centering
 \end_layout
@@ -731,7 +714,6 @@ status open
 status open
 
 \begin_layout Plain Layout
-
 
 \backslash
 centering
@@ -815,7 +797,6 @@ status open
 status open
 
 \begin_layout Plain Layout
-
 
 \backslash
 centering
@@ -1012,7 +993,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 par
 \backslash
@@ -1152,7 +1132,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 begin{centering}
 \end_layout
@@ -1188,7 +1167,6 @@ August,
 status open
 
 \begin_layout Plain Layout
-
 
 \backslash
 par
@@ -1376,7 +1354,6 @@ E-mail:
 status open
 
 \begin_layout Plain Layout
-
 email@yahoo.com
 \end_layout
 
@@ -1910,7 +1887,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 setlength{
 \backslash
@@ -1927,7 +1903,6 @@ columnseprule}{1pt}
 status open
 
 \begin_layout Plain Layout
-
 %To remove all vertical spaces between different kinds of lists (enumerate,
  itemize,
  description)
@@ -1938,7 +1913,6 @@ status open
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 setlist{nosep}
@@ -1954,7 +1928,6 @@ setlist{nosep}
 status open
 
 \begin_layout Plain Layout
-
 %To force breaking long URL's
 \end_layout
 
@@ -1963,7 +1936,6 @@ status open
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 sloppy
@@ -1980,13 +1952,11 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 phantomsection
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 addcontentsline{toc}{chapter}{Abstract}
@@ -2013,13 +1983,11 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 pagenumbering{roman}
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 pagestyle{plain}
@@ -2038,11 +2006,22 @@ I'm Ahmed Mohamed Rashed Desoki,
 
 \begin_layout Standard
 I created this thesis template to show you how you can create a professional thesis using Open Source Software (OSS
-\begin_inset CommandInset nomenclature
-LatexCommand nomenclature
-symbol "OSS"
-description "Open Source Software"
-literal "true"
+\begin_inset Nomenclature
+status open
+
+\begin_layout Plain Layout
+OSS
+\begin_inset Argument post:1
+status open
+
+\begin_layout Plain Layout
+Open Source Software
+\end_layout
+
+\end_inset
+
+
+\end_layout
 
 \end_inset
 
@@ -2074,7 +2053,6 @@ This template is hosted at
 status open
 
 \begin_layout Plain Layout
-
 https://github.com/ahmed-rashed/ThesisTemplate
 \end_layout
 
@@ -2094,7 +2072,6 @@ status open
 status open
 
 \begin_layout Plain Layout
-
 www.gnu.org/licenses/quick-guide-gplv3.en.html
 \end_layout
 
@@ -2112,7 +2089,6 @@ www.gnu.org/licenses/quick-guide-gplv3.en.html
 status open
 
 \begin_layout Plain Layout
-
 https://github.com/ahmed-rashed/ThesisTemplate/archive/master.zip
 \end_layout
 
@@ -2158,7 +2134,6 @@ inline true
 status open
 
 \begin_layout Plain Layout
-
 $ git clone https://github.com/ahmed-rashed/ThesisTemplate.git
 \end_layout
 
@@ -2310,13 +2285,11 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 phantomsection
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 addcontentsline{toc}{chapter}{Acknowledgments}
@@ -2362,7 +2335,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 newcommand{
 \backslash
@@ -2370,7 +2342,6 @@ newcontentsname}{Table of Contents}
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 addto
@@ -2390,7 +2361,6 @@ newcontentsname}}   %This is for Arabic Support.
 
 \begin_layout Plain Layout
 
-
 \backslash
 renewcommand{
 \backslash
@@ -2405,13 +2375,11 @@ newcontentsname}   %This is for pure English.
 
 \begin_layout Plain Layout
 
-
 \backslash
 phantomsection
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 addcontentsline{toc}{chapter}{
@@ -2459,13 +2427,11 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 phantomsection
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 renewcommand{
@@ -2474,7 +2440,6 @@ listtablename}{List of Tables}
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 addcontentsline{toc}{chapter}{
@@ -2496,11 +2461,6 @@ listtablename}
 \end_layout
 
 \begin_layout Standard
-\begin_inset Branch No Arabic
-inverted 0
-status open
-
-\begin_layout Standard
 \begin_inset Note Note
 status open
 
@@ -2511,7 +2471,6 @@ For unknown reason,
 status open
 
 \begin_layout Plain Layout
-
 
 \backslash
 setlist{nosep}
@@ -2553,7 +2512,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 newcommand{
 \backslash
@@ -2561,7 +2519,6 @@ newlofname}{List of Figures}
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 addto
@@ -2581,7 +2538,6 @@ newlofname}}   %This is for Arabic Support.
 
 \begin_layout Plain Layout
 
-
 \backslash
 renewcommand{
 \backslash
@@ -2596,13 +2552,11 @@ newlofname}   %This is for pure English.
 
 \begin_layout Plain Layout
 
-
 \backslash
 phantomsection
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 addcontentsline{toc}{chapter}{
@@ -2617,11 +2571,6 @@ newlofname}
 
 \begin_layout Standard
 \begin_inset FloatList figure
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -2654,7 +2603,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 newcommand{
 \backslash
@@ -2662,7 +2610,6 @@ newlstlistingname}{Code}
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 newcommand{
@@ -2677,7 +2624,6 @@ newlstlistingname s}
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 addto
@@ -2697,7 +2643,6 @@ newlstlistingname}} %This works with both Arabic and pure English.
 
 \begin_layout Plain Layout
 
-
 \backslash
 renewcommand{
 \backslash
@@ -2711,7 +2656,6 @@ newlstlistlistingname} %This is for pure English
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 addto
@@ -2727,7 +2671,6 @@ newlstlistlistingname}} %For unknown reason,
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 addto
@@ -2748,13 +2691,11 @@ newlstlistlistingname}}  %For unknown reason,
 
 \begin_layout Plain Layout
 
-
 \backslash
 phantomsection
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 addcontentsline{toc}{chapter}{
@@ -2880,13 +2821,11 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 phantomsection
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 addcontentsline{toc}{chapter}{Nomenclature}
@@ -2920,7 +2859,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 afterpage{
 \backslash
@@ -2935,7 +2873,7 @@ pagenumbering{arabic}}
 \begin_layout Chapter
 \begin_inset CommandInset label
 LatexCommand label
-name "chap:Technical-Writing,-Presentation"
+name "chap:Technical-Writing.-Presentation"
 
 \end_inset
 
@@ -2945,11 +2883,22 @@ Word Processors;
 \end_layout
 
 \begin_layout Standard
-\begin_inset CommandInset nomenclature
-LatexCommand nomenclature
-symbol "MS"
-description "Microsoft"
-literal "true"
+\begin_inset Nomenclature
+status open
+
+\begin_layout Plain Layout
+MS
+\begin_inset Argument post:1
+status open
+
+\begin_layout Plain Layout
+Microsoft
+\end_layout
+
+\end_inset
+
+
+\end_layout
 
 \end_inset
 
@@ -3020,7 +2969,6 @@ nolink "false"
 status open
 
 \begin_layout Plain Layout
-
 http://tex.stackexchange.com/questions/66293/strange-behaviour-with-figure-on-chapter-first-page
 \end_layout
 
@@ -3347,20 +3295,17 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 afterpage{%
 \end_layout
 
 \begin_layout Plain Layout
-
   
 \backslash
 clearpage %Flush earlier floats (otherwise order might not be correct)
 \end_layout
 
 \begin_layout Plain Layout
-
   
 \backslash
 begin{landscape}% Landscape page
@@ -3399,7 +3344,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 begin{subfigure}[b]{
 \backslash
@@ -3416,8 +3360,9 @@ linewidth}
 \begin_inset Graphics
 	filename LatexCheatSheet.pdf
 	width 100line%
+	height 90theight%
 	keepAspectRatio
-	special height=0.9\textheight,page=1
+	special page=1
 
 \end_inset
 
@@ -3441,7 +3386,6 @@ Page 1
 status open
 
 \begin_layout Plain Layout
-
 
 \backslash
 end{subfigure}
@@ -3518,13 +3462,11 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 ContinuedFloat
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 captionsetup{list=false}
@@ -3540,7 +3482,6 @@ captionsetup{list=false}
 status open
 
 \begin_layout Plain Layout
-
 
 \backslash
 begin{subfigure}[b]{
@@ -3558,8 +3499,9 @@ linewidth}
 \begin_inset Graphics
 	filename LatexCheatSheet.pdf
 	width 100line%
+	height 90theight%
 	keepAspectRatio
-	special height=0.9\textheight,page=2
+	special page=2
 
 \end_inset
 
@@ -3583,7 +3525,6 @@ Page 2
 status open
 
 \begin_layout Plain Layout
-
 
 \backslash
 end{subfigure}
@@ -3621,21 +3562,18 @@ end{subfigure}
 status open
 
 \begin_layout Plain Layout
-
   
 \backslash
 end{landscape}
 \end_layout
 
 \begin_layout Plain Layout
-
   
 \backslash
 clearpage% Flush page
 \end_layout
 
 \begin_layout Plain Layout
-
 }
 \end_layout
 
@@ -3650,11 +3588,22 @@ clearpage% Flush page
 \end_layout
 
 \begin_layout Standard
-\begin_inset CommandInset nomenclature
-LatexCommand nomenclature
-symbol "IDE"
-description "Integrated Development Environment"
-literal "true"
+\begin_inset Nomenclature
+status open
+
+\begin_layout Plain Layout
+IDE
+\begin_inset Argument post:1
+status open
+
+\begin_layout Plain Layout
+Integrated Development Environment
+\end_layout
+
+\end_inset
+
+
+\end_layout
 
 \end_inset
 
@@ -3882,7 +3831,7 @@ status open
 \begin_layout Plain Layout
 \begin_inset CommandInset label
 LatexCommand label
-name "fn:Available-for-MS-Windows,"
+name "fn:Available-for-MS-Windows."
 
 \end_inset
 
@@ -4080,7 +4029,6 @@ Installers are available at
 status open
 
 \begin_layout Plain Layout
-
 www.lyx.org
 \end_layout
 
@@ -4115,7 +4063,6 @@ inline false
 status open
 
 \begin_layout Plain Layout
-
 > sudo add-apt-repository ppa:lyx-devel/release
 \end_layout
 
@@ -4151,10 +4098,7 @@ Note that Inkscape CLI has changed since version 1.0 [
 status open
 
 \begin_layout Plain Layout
-
-https://wiki.inkscape.org/wiki/index.php/Using_the_Command_Line
-\backslash
-#Changes_from_0.92
+https://wiki.inkscape.org/wiki/index.php/Using_the_Command_Line#Changes_from_0.92
 \end_layout
 
 \end_inset
@@ -4302,7 +4246,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 begin{subfigure}[b]{
 \backslash
@@ -4320,8 +4263,8 @@ linewidth}
 \begin_inset Graphics
 	filename LyxInkscape0.png
 	width 80line%
+	height 25theight%
 	keepAspectRatio
-	special height=0.25\textheight
 
 \end_inset
 
@@ -4346,7 +4289,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 end{subfigure}
 \end_layout
@@ -4361,7 +4303,6 @@ end{subfigure}
 status open
 
 \begin_layout Plain Layout
-
 
 \backslash
 bigskip{}
@@ -4381,8 +4322,8 @@ linewidth}
 \begin_inset Graphics
 	filename LyxInkscape.png
 	width 80line%
+	height 25theight%
 	keepAspectRatio
-	special height=0.25\textheight
 
 \end_inset
 
@@ -4407,7 +4348,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 end{subfigure}
 \end_layout
@@ -4422,7 +4362,6 @@ end{subfigure}
 status open
 
 \begin_layout Plain Layout
-
 
 \backslash
 bigskip{}
@@ -4442,8 +4381,8 @@ linewidth}
 \begin_inset Graphics
 	filename LyxInkscape1.png
 	width 80line%
+	height 25theight%
 	keepAspectRatio
-	special height=0.25\textheight
 
 \end_inset
 
@@ -4467,7 +4406,6 @@ To convert svg to png
 status open
 
 \begin_layout Plain Layout
-
 
 \backslash
 end{subfigure}
@@ -4917,7 +4855,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 begin{subfigure}[b]{
 \backslash
@@ -4951,11 +4888,22 @@ name "fig:Free-vibration-of"
 \end_inset
 
 Free vibration of a SDOF
-\begin_inset CommandInset nomenclature
-LatexCommand nomenclature
-symbol "SDOF"
-description "Single Degree Of Freedom"
-literal "true"
+\begin_inset Nomenclature
+status open
+
+\begin_layout Plain Layout
+SDOF
+\begin_inset Argument post:1
+status open
+
+\begin_layout Plain Layout
+Single Degree Of Freedom
+\end_layout
+
+\end_inset
+
+
+\end_layout
 
 \end_inset
 
@@ -4973,7 +4921,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 end{subfigure}
 \end_layout
@@ -4989,13 +4936,11 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 bigskip{}
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 begin{subtable}[b]{
@@ -5344,7 +5289,6 @@ typewriter
 status open
 
 \begin_layout Plain Layout
-
 
 \backslash
 end{subtable}
@@ -6227,11 +6171,22 @@ SDOF Mass Spring System
 
 \begin_layout Standard
 Governing Ordinary Differential Equation (
-\begin_inset CommandInset nomenclature
-LatexCommand nomenclature
-symbol "ode"
-description "ordinary differential equation"
-literal "true"
+\begin_inset Nomenclature
+status open
+
+\begin_layout Plain Layout
+ode
+\begin_inset Argument post:1
+status open
+
+\begin_layout Plain Layout
+ordinary differential equation
+\end_layout
+
+\end_inset
+
+
+\end_layout
 
 \end_inset
 
@@ -6294,7 +6249,7 @@ Dividing by
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-\left(s^{2}+2\zeta\omega_{\textrm{n}}s+\omega_{\textrm{n}}^{2}\right)X(s)-\left(s+2\zeta\omega_{\textrm{n}}\right)x_{0}-\dot{x}_{0}=\frac{F(s)}{m}\label{SDOF_eqn}
+\left(s^{2}+2\zeta\omega_{\textrm{n}}s+\omega^{2}_{\textrm{n}}\right)X(s)-\left(s+2\zeta\omega_{\textrm{n}}\right)x_{0}-\dot{x}_{0}=\frac{F(s)}{m}\label{SDOF_eqn}
 \end{equation}
 
 \end_inset
@@ -6365,8 +6320,8 @@ nolink "false"
  is obtained as
 \begin_inset Formula 
 \begin{eqnarray*}
-X(s) & = & \frac{F(s)}{m\left(s^{2}+2\zeta\omega_{\textrm{n}}s+\omega_{\textrm{n}}^{2}\right)}\\
- &  & +\frac{sx_{0}}{s^{2}+2\zeta\omega_{\textrm{n}}s+\omega_{\textrm{n}}^{2}}+\frac{2\zeta\omega_{\textrm{n}}x_{0}+\dot{x}_{0}}{s^{2}+2\zeta\omega_{\textrm{n}}s+\omega_{\textrm{n}}^{2}}
+X(s) & = & \frac{F(s)}{m\left(s^{2}+2\zeta\omega_{\textrm{n}}s+\omega^{2}_{\textrm{n}}\right)}\\
+ &  & +\frac{sx_{0}}{s^{2}+2\zeta\omega_{\textrm{n}}s+\omega^{2}_{\textrm{n}}}+\frac{2\zeta\omega_{\textrm{n}}x_{0}+\dot{x}_{0}}{s^{2}+2\zeta\omega_{\textrm{n}}s+\omega^{2}_{\textrm{n}}}
 \end{eqnarray*}
 
 \end_inset
@@ -6374,7 +6329,7 @@ X(s) & = & \frac{F(s)}{m\left(s^{2}+2\zeta\omega_{\textrm{n}}s+\omega_{\textrm{n
 or
 \begin_inset Formula 
 \begin{equation}
-X(s)=F(s)\,H(s)+\frac{sx_{0}}{s^{2}+2\zeta\omega_{\textrm{n}}s+\omega_{\textrm{n}}^{2}}+\frac{2\zeta\omega_{\textrm{n}}x_{0}+\dot{x}_{0}}{s^{2}+2\zeta\omega_{\textrm{n}}s+\omega_{\textrm{n}}^{2}}\label{SDOF_Response_s}
+X(s)=F(s)\,H(s)+\frac{sx_{0}}{s^{2}+2\zeta\omega_{\textrm{n}}s+\omega^{2}_{\textrm{n}}}+\frac{2\zeta\omega_{\textrm{n}}x_{0}+\dot{x}_{0}}{s^{2}+2\zeta\omega_{\textrm{n}}s+\omega^{2}_{\textrm{n}}}\label{SDOF_Response_s}
 \end{equation}
 
 \end_inset
@@ -6388,11 +6343,22 @@ where
 Transfer Function
 \emph default
  
-\begin_inset CommandInset nomenclature
-LatexCommand nomenclature
-symbol "TF"
-description "Transfer Function"
-literal "true"
+\begin_inset Nomenclature
+status open
+
+\begin_layout Plain Layout
+TF
+\begin_inset Argument post:1
+status open
+
+\begin_layout Plain Layout
+Transfer Function
+\end_layout
+
+\end_inset
+
+
+\end_layout
 
 \end_inset
 
@@ -6401,7 +6367,7 @@ literal "true"
 \begin{flalign}
 H(s) & \equiv\frac{\left.X(s)\right|_{\textrm{zero initial conditions}}}{F(s)}\label{FRF_Definition}\\
  & =\frac{1}{ms^{2}+cs+k}\\
- & =\frac{1}{m\left(s^{2}+2\zeta\omega_{\textrm{n}}s+\omega_{\textrm{n}}^{2}\right)}\\
+ & =\frac{1}{m\left(s^{2}+2\zeta\omega_{\textrm{n}}s+\omega^{2}_{\textrm{n}}\right)}\\
  & =\frac{1}{m\left(s-\left(-\zeta\omega_{\textrm{n}}+\omega_{\textrm{n}}\sqrt{\zeta^{2}-1}\right)\right)\left(s-\left(-\zeta\omega_{\textrm{n}}-\omega_{\textrm{n}}\sqrt{\zeta^{2}-1}\right)\right)}
 \end{flalign}
 
@@ -6542,11 +6508,22 @@ status open
 \end_inset
 
 is the Impulse Response Function 
-\begin_inset CommandInset nomenclature
-LatexCommand nomenclature
-symbol "IRF"
-description "Impulse Response Function"
-literal "true"
+\begin_inset Nomenclature
+status open
+
+\begin_layout Plain Layout
+IRF
+\begin_inset Argument post:1
+status open
+
+\begin_layout Plain Layout
+Impulse Response Function
+\end_layout
+
+\end_inset
+
+
+\end_layout
 
 \end_inset
 
@@ -6554,8 +6531,8 @@ literal "true"
  and
 \begin_inset Formula 
 \begin{flalign}
-\left(f*h\right)(t) & \equiv\int_{-\infty}^{\infty}f(\tau)h(t-\tau)\,d\tau\\
- & =\int_{0}^{t}f(\tau)h(t-\tau)\,d\tau\quad,:f(t)=h(t)=0\;\forall t<0
+\left(f*h\right)(t) & \equiv\int^{\infty}_{-\infty}f(\tau)h(t-\tau)\,d\tau\\
+ & =\int^{t}_{0}f(\tau)h(t-\tau)\,d\tau\quad,:f(t)=h(t)=0\;\forall t<0
 \end{flalign}
 
 \end_inset
@@ -6583,7 +6560,7 @@ Using Laplace transform property,
  inverse Laplace can be obtained as
 \begin_inset Formula 
 \begin{equation}
-\frac{\Omega\,s}{\left(s^{2}+\Omega^{2}\right)\left(s^{2}+2\zeta\omega_{\textrm{n}}s+\omega_{\textrm{n}}^{2}\right)}\overset{\mathcal{L}}{\Longleftrightarrow}\dot{y}(t)+y(0)\label{ss3}
+\frac{\Omega\,s}{\left(s^{2}+\Omega^{2}\right)\left(s^{2}+2\zeta\omega_{\textrm{n}}s+\omega^{2}_{\textrm{n}}\right)}\overset{\mathcal{L}}{\Longleftrightarrow}\dot{y}(t)+y(0)\label{ss3}
 \end{equation}
 
 \end_inset
@@ -6595,7 +6572,7 @@ where
  is the inverse Laplace transform of
 \begin_inset Formula 
 \[
-\frac{\Omega}{\left(s^{2}+\Omega^{2}\right)\left(s^{2}+2\zeta\omega_{\textrm{n}}s+\omega_{\textrm{n}}^{2}\right)}
+\frac{\Omega}{\left(s^{2}+\Omega^{2}\right)\left(s^{2}+2\zeta\omega_{\textrm{n}}s+\omega^{2}_{\textrm{n}}\right)}
 \]
 
 \end_inset
@@ -6603,7 +6580,7 @@ where
 previously derived as 
 \begin_inset Formula 
 \begin{equation}
-y(t)=\frac{-2\zeta r\,\cos\left(\Omega t\right)+\left(1-r^{2}\right)\sin\left(\Omega t\right)+r\,e^{-\zeta\omega_{\textrm{n}}t}\left[2\zeta\,\cos\left(\omega_{\textrm{d}}t\right)+\omega_{\textrm{n}}\left(2\zeta^{2}-\left(1-r^{2}\right)\right)\frac{\sin\left(\omega_{\textrm{d}}t\right)}{\omega_{\textrm{d}}}\right]}{\omega_{\textrm{n}}^{2}\left(\left(1-r^{2}\right)^{2}+\left(2\zeta r\right)^{2}\right)}
+y(t)=\frac{-2\zeta r\,\cos\left(\Omega t\right)+\left(1-r^{2}\right)\sin\left(\Omega t\right)+r\,e^{-\zeta\omega_{\textrm{n}}t}\left[2\zeta\,\cos\left(\omega_{\textrm{d}}t\right)+\omega_{\textrm{n}}\left(2\zeta^{2}-\left(1-r^{2}\right)\right)\frac{\sin\left(\omega_{\textrm{d}}t\right)}{\omega_{\textrm{d}}}\right]}{\omega^{2}_{\textrm{n}}\left(\left(1-r^{2}\right)^{2}+\left(2\zeta r\right)^{2}\right)}
 \end{equation}
 
 \end_inset
@@ -6615,7 +6592,7 @@ y(t)=\frac{-2\zeta r\,\cos\left(\Omega t\right)+\left(1-r^{2}\right)\sin\left(\O
 Thus
 \begin_inset Formula 
 \begin{equation}
-y(0)=\frac{-2\zeta r+2\zeta r}{\omega_{\textrm{n}}^{2}\left(\left(1-r^{2}\right)^{2}+\left(2\zeta r\right)^{2}\right)}=0\label{ss1}
+y(0)=\frac{-2\zeta r+2\zeta r}{\omega^{2}_{\textrm{n}}\left(\left(1-r^{2}\right)^{2}+\left(2\zeta r\right)^{2}\right)}=0\label{ss1}
 \end{equation}
 
 \end_inset
@@ -6623,20 +6600,20 @@ y(0)=\frac{-2\zeta r+2\zeta r}{\omega_{\textrm{n}}^{2}\left(\left(1-r^{2}\right)
 and
 \begin_inset Formula 
 \begin{flalign}
-\dot{y}(t)= & \frac{\Omega}{\omega_{\textrm{n}}^{2}}\,\frac{2\zeta r\,\sin\left(\Omega t\right)+\left(1-r^{2}\right)\cos\left(\Omega t\right)}{\left(1-r^{2}\right)^{2}+\left(2\zeta r\right)^{2}}+\frac{r}{\omega_{\textrm{n}}^{2}\left(\left(1-r^{2}\right)^{2}+\left(2\zeta r\right)^{2}\right)}\nonumber \\
+\dot{y}(t)= & \frac{\Omega}{\omega^{2}_{\textrm{n}}}\,\frac{2\zeta r\,\sin\left(\Omega t\right)+\left(1-r^{2}\right)\cos\left(\Omega t\right)}{\left(1-r^{2}\right)^{2}+\left(2\zeta r\right)^{2}}+\frac{r}{\omega^{2}_{\textrm{n}}\left(\left(1-r^{2}\right)^{2}+\left(2\zeta r\right)^{2}\right)}\nonumber \\
  & \times\left[\omega_{\textrm{d}}e^{-\zeta\omega_{\textrm{n}}t}\left(-2\zeta\,\sin\left(\omega_{\textrm{d}}t\right)+\omega_{\textrm{n}}\left(2\zeta^{2}-\left(1-r^{2}\right)\right)\frac{\cos\left(\omega_{\textrm{d}}t\right)}{\omega_{\textrm{d}}}\right)\right.\nonumber \\
  & \hphantom{\times\left[\left(\frac{\cos\left(\omega_{\textrm{d}}t\right)}{\omega_{\textrm{d}}}\right)\right.}\left.-\zeta\omega_{\textrm{n}}e^{-\zeta\omega_{\textrm{n}}t}\left(2\zeta\,\cos\left(\omega_{\textrm{d}}t\right)+\omega_{\textrm{n}}\left(2\zeta^{2}-\left(1-r^{2}\right)\right)\frac{\sin\left(\omega_{\textrm{d}}t\right)}{\omega_{\textrm{d}}}\right)\right]\nonumber \\
-= & \frac{r}{\omega_{\textrm{n}}}\,\frac{\left(1-r^{2}\right)\cos\left(\Omega t\right)+2\zeta r\,\sin\left(\Omega t\right)}{\left(1-r^{2}\right)^{2}+\left(2\zeta r\right)^{2}}+\frac{r}{\omega_{\textrm{n}}^{2}\left(\left(1-r^{2}\right)^{2}+\left(2\zeta r\right)^{2}\right)}\nonumber \\
- & \times\left[\vphantom{\left(\frac{\zeta\omega_{\textrm{n}}^{2}\left(2\zeta^{2}-\left(1-r^{2}\right)\right)}{\omega_{\textrm{d}}}\right)}\left(\omega_{\textrm{n}}\left(2\zeta^{2}-\left(1-r^{2}\right)\right)-2\zeta^{2}\omega_{\textrm{n}}\right)\cos\left(\omega_{\textrm{d}}t\right)\right.\nonumber \\
- & \hphantom{\times\left[\left(\frac{\zeta\omega_{\textrm{n}}^{2}\left(2\zeta^{2}-\left(1-r^{2}\right)\right)}{\omega_{\textrm{d}}}\right)\right.}\left.+\left(-2\zeta\omega_{\textrm{d}}-\frac{\zeta\omega_{\textrm{n}}^{2}\left(2\zeta^{2}-\left(1-r^{2}\right)\right)}{\omega_{\textrm{d}}}\right)\sin\left(\omega_{\textrm{d}}t\right)\right]\nonumber \\
-= & \frac{r}{\omega_{\textrm{n}}}\,\frac{\left(1-r^{2}\right)\cos\left(\Omega t\right)+2\zeta r\,\sin\left(\Omega t\right)}{\left(1-r^{2}\right)^{2}+\left(2\zeta r\right)^{2}}+\frac{re^{-\zeta\omega_{\textrm{n}}t}}{\omega_{\textrm{n}}^{2}\left(\left(1-r^{2}\right)^{2}+\left(2\zeta r\right)^{2}\right)}\nonumber \\
+= & \frac{r}{\omega_{\textrm{n}}}\,\frac{\left(1-r^{2}\right)\cos\left(\Omega t\right)+2\zeta r\,\sin\left(\Omega t\right)}{\left(1-r^{2}\right)^{2}+\left(2\zeta r\right)^{2}}+\frac{r}{\omega^{2}_{\textrm{n}}\left(\left(1-r^{2}\right)^{2}+\left(2\zeta r\right)^{2}\right)}\nonumber \\
+ & \times\left[\vphantom{\left(\frac{\zeta\omega^{2}_{\textrm{n}}\left(2\zeta^{2}-\left(1-r^{2}\right)\right)}{\omega_{\textrm{d}}}\right)}\left(\omega_{\textrm{n}}\left(2\zeta^{2}-\left(1-r^{2}\right)\right)-2\zeta^{2}\omega_{\textrm{n}}\right)\cos\left(\omega_{\textrm{d}}t\right)\right.\nonumber \\
+ & \hphantom{\times\left[\left(\frac{\zeta\omega^{2}_{\textrm{n}}\left(2\zeta^{2}-\left(1-r^{2}\right)\right)}{\omega_{\textrm{d}}}\right)\right.}\left.+\left(-2\zeta\omega_{\textrm{d}}-\frac{\zeta\omega^{2}_{\textrm{n}}\left(2\zeta^{2}-\left(1-r^{2}\right)\right)}{\omega_{\textrm{d}}}\right)\sin\left(\omega_{\textrm{d}}t\right)\right]\nonumber \\
+= & \frac{r}{\omega_{\textrm{n}}}\,\frac{\left(1-r^{2}\right)\cos\left(\Omega t\right)+2\zeta r\,\sin\left(\Omega t\right)}{\left(1-r^{2}\right)^{2}+\left(2\zeta r\right)^{2}}+\frac{re^{-\zeta\omega_{\textrm{n}}t}}{\omega^{2}_{\textrm{n}}\left(\left(1-r^{2}\right)^{2}+\left(2\zeta r\right)^{2}\right)}\nonumber \\
  & \times\left[\vphantom{\frac{\sin\left(\omega_{\textrm{d}}t\right)}{\omega_{\textrm{d}}}}-\omega_{\textrm{n}}\left(1-r^{2}\right)\,\cos\left(\omega_{\textrm{d}}t\right)\right.\nonumber \\
- & \hphantom{\times\left[\frac{\sin\left(\omega_{\textrm{d}}t\right)}{\omega_{\textrm{d}}}\right.}\left.+\left(-2\zeta\omega_{\textrm{d}}^{2}-\zeta\omega_{\textrm{n}}^{2}\left(2\zeta^{2}-\left(1-r^{2}\right)\right)\right)\frac{\sin\left(\omega_{\textrm{d}}t\right)}{\omega_{\textrm{d}}}\right]\nonumber \\
-= & \frac{r}{\omega_{\textrm{n}}}\,\frac{\left(1-r^{2}\right)\cos\left(\Omega t\right)+2\zeta r\,\sin\left(\Omega t\right)}{\left(1-r^{2}\right)^{2}+\left(2\zeta r\right)^{2}}+\frac{re^{-\zeta\omega_{\textrm{n}}t}}{\omega_{\textrm{n}}^{2}\left(\left(1-r^{2}\right)^{2}+\left(2\zeta r\right)^{2}\right)}\nonumber \\
+ & \hphantom{\times\left[\frac{\sin\left(\omega_{\textrm{d}}t\right)}{\omega_{\textrm{d}}}\right.}\left.+\left(-2\zeta\omega^{2}_{\textrm{d}}-\zeta\omega^{2}_{\textrm{n}}\left(2\zeta^{2}-\left(1-r^{2}\right)\right)\right)\frac{\sin\left(\omega_{\textrm{d}}t\right)}{\omega_{\textrm{d}}}\right]\nonumber \\
+= & \frac{r}{\omega_{\textrm{n}}}\,\frac{\left(1-r^{2}\right)\cos\left(\Omega t\right)+2\zeta r\,\sin\left(\Omega t\right)}{\left(1-r^{2}\right)^{2}+\left(2\zeta r\right)^{2}}+\frac{re^{-\zeta\omega_{\textrm{n}}t}}{\omega^{2}_{\textrm{n}}\left(\left(1-r^{2}\right)^{2}+\left(2\zeta r\right)^{2}\right)}\nonumber \\
  & \times\left[\vphantom{\frac{\sin\left(\omega_{\textrm{d}}t\right)}{\omega_{\textrm{d}}}}-\omega_{\textrm{n}}\left(1-r^{2}\right)\,\cos\left(\omega_{\textrm{d}}t\right)\right.\nonumber \\
- & \hphantom{\times\left[\frac{\sin\left(\omega_{\textrm{d}}t\right)}{\omega_{\textrm{d}}}\right.}\left.+\zeta\omega_{\textrm{n}}^{2}\left(-2\left(1-\zeta^{2}\right)-2\zeta^{2}+\left(1-r^{2}\right)\right)\frac{\sin\left(\omega_{\textrm{d}}t\right)}{\omega_{\textrm{d}}}\right]\nonumber \\
-= & \frac{r}{\omega_{\textrm{n}}}\,\frac{\left(1-r^{2}\right)\cos\left(\Omega t\right)+2\zeta r\,\sin\left(\Omega t\right)}{\left(1-r^{2}\right)^{2}+\left(2\zeta r\right)^{2}}+\frac{re^{-\zeta\omega_{\textrm{n}}t}}{\omega_{\textrm{n}}^{2}\left(\left(1-r^{2}\right)^{2}+\left(2\zeta r\right)^{2}\right)}\nonumber \\
- & \times\left[-\omega_{\textrm{n}}\left(1-r^{2}\right)\,\cos\left(\omega_{\textrm{d}}t\right)+\zeta\omega_{\textrm{n}}^{2}\left(-2+\left(1-r^{2}\right)\right)\frac{\sin\left(\omega_{\textrm{d}}t\right)}{\omega_{\textrm{d}}}\right]\nonumber \\
+ & \hphantom{\times\left[\frac{\sin\left(\omega_{\textrm{d}}t\right)}{\omega_{\textrm{d}}}\right.}\left.+\zeta\omega^{2}_{\textrm{n}}\left(-2\left(1-\zeta^{2}\right)-2\zeta^{2}+\left(1-r^{2}\right)\right)\frac{\sin\left(\omega_{\textrm{d}}t\right)}{\omega_{\textrm{d}}}\right]\nonumber \\
+= & \frac{r}{\omega_{\textrm{n}}}\,\frac{\left(1-r^{2}\right)\cos\left(\Omega t\right)+2\zeta r\,\sin\left(\Omega t\right)}{\left(1-r^{2}\right)^{2}+\left(2\zeta r\right)^{2}}+\frac{re^{-\zeta\omega_{\textrm{n}}t}}{\omega^{2}_{\textrm{n}}\left(\left(1-r^{2}\right)^{2}+\left(2\zeta r\right)^{2}\right)}\nonumber \\
+ & \times\left[-\omega_{\textrm{n}}\left(1-r^{2}\right)\,\cos\left(\omega_{\textrm{d}}t\right)+\zeta\omega^{2}_{\textrm{n}}\left(-2+\left(1-r^{2}\right)\right)\frac{\sin\left(\omega_{\textrm{d}}t\right)}{\omega_{\textrm{d}}}\right]\nonumber \\
 = & \frac{r}{\omega_{\textrm{n}}}\,\frac{\left(1-r^{2}\right)\cos\left(\Omega t\right)+2\zeta r\,\sin\left(\Omega t\right)}{\left(1-r^{2}\right)^{2}+\left(2\zeta r\right)^{2}}+\frac{re^{-\zeta\omega_{\textrm{n}}t}}{\omega_{\textrm{n}}\left(\left(1-r^{2}\right)^{2}+\left(2\zeta r\right)^{2}\right)}\nonumber \\
  & \times\left[-\left(1-r^{2}\right)\,\cos\left(\omega_{\textrm{d}}t\right)-\zeta\omega_{\textrm{n}}\left(1+r^{2}\right)\frac{\sin\left(\omega_{\textrm{d}}t\right)}{\omega_{\textrm{d}}}\right]\label{ss2}
 \end{flalign}
@@ -6674,7 +6651,7 @@ nolink "false"
 ) yields
 \begin_inset Formula 
 \begin{equation}
-\boxed{\begin{aligned}\frac{\Omega\,s}{\left(s^{2}+\Omega^{2}\right)\left(s^{2}+2\zeta\omega_{\textrm{n}}s+\omega_{\textrm{n}}^{2}\right)}\overset{\mathcal{L}}{\Longleftrightarrow}\\
+\boxed{\begin{aligned}\frac{\Omega\,s}{\left(s^{2}+\Omega^{2}\right)\left(s^{2}+2\zeta\omega_{\textrm{n}}s+\omega^{2}_{\textrm{n}}\right)}\overset{\mathcal{L}}{\Longleftrightarrow}\\
 \frac{r}{\omega_{\textrm{n}}}\,\frac{\left(1-r^{2}\right)\cos\left(\Omega t\right)+2\zeta r\,\sin\left(\Omega t\right)-e^{-\zeta\omega_{\textrm{n}}t}\left[\left(1-r^{2}\right)\,\cos\left(\omega_{\textrm{d}}t\right)+\zeta\omega_{\textrm{n}}\left(1+r^{2}\right)\frac{\sin\left(\omega_{\textrm{d}}t\right)}{\omega_{\textrm{d}}}\right]}{\left(1-r^{2}\right)^{2}+\left(2\zeta r\right)^{2}}
 \end{aligned}
 }\label{Harmonic2}
@@ -6813,7 +6790,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 begin{leftfullpage}
 \end_layout
@@ -6842,7 +6818,6 @@ Avoid using the subfloat feature suggested by LyX.
 status open
 
 \begin_layout Plain Layout
-
 
 \backslash
 begin{subfigure}[b]{.49
@@ -6886,20 +6861,17 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 end{subfigure}
 \end_layout
 
 \begin_layout Plain Layout
 
-
 \backslash
 hfill
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 begin{subfigure}[b]{.49
@@ -6943,7 +6915,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 end{subfigure}
 \end_layout
@@ -6958,7 +6929,6 @@ end{subfigure}
 status open
 
 \begin_layout Plain Layout
-
 
 \backslash
 begin{subfigure}[b]{.49
@@ -7002,20 +6972,17 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 end{subfigure}
 \end_layout
 
 \begin_layout Plain Layout
 
-
 \backslash
 hfill
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 begin{subfigure}[b]{.49
@@ -7057,7 +7024,6 @@ Face
 status open
 
 \begin_layout Plain Layout
-
 
 \backslash
 end{subfigure}
@@ -7101,7 +7067,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 end{leftfullpage}
 \end_layout
@@ -7129,7 +7094,6 @@ status open
 status open
 
 \begin_layout Plain Layout
-
 
 \backslash
 begin{subfigure}[b]{.49
@@ -7173,20 +7137,17 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 end{subfigure}
 \end_layout
 
 \begin_layout Plain Layout
 
-
 \backslash
 hfill
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 begin{subfigure}[b]{.49
@@ -7230,7 +7191,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 end{subfigure}
 \end_layout
@@ -7245,7 +7205,6 @@ end{subfigure}
 status open
 
 \begin_layout Plain Layout
-
 
 \backslash
 begin{subfigure}[b]{.49
@@ -7289,20 +7248,17 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 end{subfigure}
 \end_layout
 
 \begin_layout Plain Layout
 
-
 \backslash
 hfill
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 begin{subfigure}[b]{.49
@@ -7344,7 +7300,6 @@ Face
 status open
 
 \begin_layout Plain Layout
-
 
 \backslash
 end{subfigure}
@@ -7866,12 +7821,7 @@ status collapsed
 status collapsed
 
 \begin_layout Plain Layout
-
-https://en.wikipedia.org/wiki/B
-\backslash
-%C3
-\backslash
-%A9zier_curve
+https://en.wikipedia.org/wiki/B%C3%A9zier_curve
 \end_layout
 
 \end_inset
@@ -8124,7 +8074,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 begin{subfigure}[b]{.49
 \backslash
@@ -8172,20 +8121,17 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 end{subfigure}
 \end_layout
 
 \begin_layout Plain Layout
 
-
 \backslash
 hfill
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 begin{subfigure}[b]{.49
@@ -8233,7 +8179,6 @@ Curve generated by Function Plotter
 status open
 
 \begin_layout Plain Layout
-
 
 \backslash
 end{subfigure}
@@ -8439,7 +8384,6 @@ menu
 status open
 
 \begin_layout Plain Layout
-
 http://inkscapetutorials.org/
 \end_layout
 
@@ -8696,11 +8640,22 @@ Also denoted as
 \end_inset
 
 Revision Control Systems (RCS
-\begin_inset CommandInset nomenclature
-LatexCommand nomenclature
-symbol "RCS"
-description "Revision Control System"
-literal "true"
+\begin_inset Nomenclature
+status open
+
+\begin_layout Plain Layout
+RCS
+\begin_inset Argument post:1
+status open
+
+\begin_layout Plain Layout
+Revision Control System
+\end_layout
+
+\end_inset
+
+
+\end_layout
 
 \end_inset
 
@@ -8710,11 +8665,22 @@ literal "true"
 
 ,
  or Source Code Management (SCM
-\begin_inset CommandInset nomenclature
-LatexCommand nomenclature
-symbol "SCM"
-description "Source Code Management"
-literal "true"
+\begin_inset Nomenclature
+status open
+
+\begin_layout Plain Layout
+SCM
+\begin_inset Argument post:1
+status open
+
+\begin_layout Plain Layout
+Source Code Management
+\end_layout
+
+\end_inset
+
+
+\end_layout
 
 \end_inset
 
@@ -8724,11 +8690,22 @@ literal "true"
 \end_inset
 
  Control System (VCS
-\begin_inset CommandInset nomenclature
-LatexCommand nomenclature
-symbol "VCS"
-description "Vevision Control System"
-literal "true"
+\begin_inset Nomenclature
+status open
+
+\begin_layout Plain Layout
+VCS
+\begin_inset Argument post:1
+status open
+
+\begin_layout Plain Layout
+Vevision Control System
+\end_layout
+
+\end_inset
+
+
+\end_layout
 
 \end_inset
 
@@ -9189,8 +9166,8 @@ status open
 	filename VersionControlSystems.svg
 	lyxscale 50
 	width 80line%
+	height 80theight%
 	keepAspectRatio
-	special height=0.8\linewidth
 
 \end_inset
 
@@ -9299,7 +9276,6 @@ Check
 status open
 
 \begin_layout Plain Layout
-
 https://git-scm.com/downloads/guis
 \end_layout
 
@@ -9308,11 +9284,22 @@ https://git-scm.com/downloads/guis
  for the complete list.
  Anyway,
  don't expect any GUI
-\begin_inset CommandInset nomenclature
-LatexCommand nomenclature
-symbol "GUI"
-description "Graphical User Interface"
-literal "true"
+\begin_inset Nomenclature
+status open
+
+\begin_layout Plain Layout
+GUI
+\begin_inset Argument post:1
+status open
+
+\begin_layout Plain Layout
+Graphical User Interface
+\end_layout
+
+\end_inset
+
+
+\end_layout
 
 \end_inset
 
@@ -9330,7 +9317,6 @@ Tower (
 status open
 
 \begin_layout Plain Layout
-
 www.git-tower.com
 \end_layout
 
@@ -9363,7 +9349,6 @@ GitKraken (
 status open
 
 \begin_layout Plain Layout
-
 www.gitkraken.com
 \end_layout
 
@@ -9397,7 +9382,6 @@ GitKraken Cheat Sheet;
 status open
 
 \begin_layout Plain Layout
-
 www.gitkraken.com/resources/gitkraken-cheat-sheet
 \end_layout
 
@@ -9413,7 +9397,6 @@ GitKraken for GitHub Users Cheat Sheet;
 status open
 
 \begin_layout Plain Layout
-
 www.gitkraken.com/resources/gitkraken-github-cheat-sheet
 \end_layout
 
@@ -9449,7 +9432,6 @@ s on
 status open
 
 \begin_layout Plain Layout
-
 GitHub.com
 \end_layout
 
@@ -9460,7 +9442,6 @@ GitHub.com
 status open
 
 \begin_layout Plain Layout
-
 BitBucket.org
 \end_layout
 
@@ -9472,7 +9453,6 @@ BitBucket.org
 status open
 
 \begin_layout Plain Layout
-
 https://support.gitkraken.com/integrations/github
 \end_layout
 
@@ -9483,7 +9463,6 @@ https://support.gitkraken.com/integrations/github
 status open
 
 \begin_layout Plain Layout
-
 https://support.gitkraken.com/integrations/bitbucket
 \end_layout
 
@@ -9502,7 +9481,6 @@ Installation binaries is available for download at
 status open
 
 \begin_layout Plain Layout
-
 https://git-scm.com/downloads
 \end_layout
 
@@ -9571,8 +9549,8 @@ status open
 	filename GitWorkFlow_1.svg
 	lyxscale 50
 	width 100line%
+	height 90theight%
 	keepAspectRatio
-	special height=0.9\textheight
 
 \end_inset
 
@@ -9594,7 +9572,6 @@ Git Basics [
 status open
 
 \begin_layout Plain Layout
-
 https://www.git-tower.com/learn/cheat-sheets/vcs-workflow
 \end_layout
 
@@ -9627,8 +9604,8 @@ status open
 	filename GitWorkFlow_2.svg
 	lyxscale 50
 	width 100line%
+	height 90theight%
 	keepAspectRatio
-	special height=0.9\textheight
 
 \end_inset
 
@@ -9650,7 +9627,6 @@ Git branching and merging [
 status open
 
 \begin_layout Plain Layout
-
 https://www.git-tower.com/learn/cheat-sheets/vcs-workflow
 \end_layout
 
@@ -9683,8 +9659,8 @@ status open
 	filename GitWorkFlow_3.svg
 	lyxscale 50
 	width 100line%
+	height 90theight%
 	keepAspectRatio
-	special height=0.9\textheight
 
 \end_inset
 
@@ -9723,7 +9699,6 @@ nolink "false"
 status open
 
 \begin_layout Plain Layout
-
 https://www.git-tower.com/learn/cheat-sheets/vcs-workflow
 \end_layout
 
@@ -9771,10 +9746,10 @@ status open
 \align center
 \begin_inset Graphics
 	filename git-cheatsheet.svg
-	lyxscale 25
+	lyxscale 50
 	width 100line%
+	height 90theight%
 	keepAspectRatio
-	special height=0.9\textheight
 
 \end_inset
 
@@ -9796,7 +9771,6 @@ Git Cheat Sheet [
 status open
 
 \begin_layout Plain Layout
-
 https://www.git-tower.com/learn/cheat-sheets/git
 \end_layout
 
@@ -9844,10 +9818,10 @@ status open
 \align center
 \begin_inset Graphics
 	filename git-BestPractices.svg
-	lyxscale 25
+	lyxscale 50
 	width 100line%
+	height 90theight%
 	keepAspectRatio
-	special height=0.9\textheight
 
 \end_inset
 
@@ -9869,7 +9843,6 @@ Git Best practices [
 status open
 
 \begin_layout Plain Layout
-
 https://www.git-tower.com/learn/cheat-sheets/git
 \end_layout
 
@@ -10882,7 +10855,6 @@ inline true
 status open
 
 \begin_layout Plain Layout
-
 $ git push
 \end_layout
 
@@ -10895,7 +10867,6 @@ inline true
 status open
 
 \begin_layout Plain Layout
-
 $ git pull
 \end_layout
 
@@ -11050,7 +11021,6 @@ inline true
 status open
 
 \begin_layout Plain Layout
-
 $ git clone <remote-url>
 \end_layout
 
@@ -11153,7 +11123,6 @@ inline true
 status open
 
 \begin_layout Plain Layout
-
 $ git clone -o remote_alias <remote-url>
 \end_layout
 
@@ -11242,7 +11211,6 @@ inline true
 status open
 
 \begin_layout Plain Layout
-
 $ git remote
 \end_layout
 
@@ -11579,7 +11547,6 @@ inline true
 status open
 
 \begin_layout Plain Layout
-
 $ git clone
 \end_layout
 
@@ -11594,7 +11561,6 @@ inline true
 status open
 
 \begin_layout Plain Layout
-
 $ git remote rename origin new_origin_name
 \end_layout
 
@@ -11744,7 +11710,6 @@ inline true
 status open
 
 \begin_layout Plain Layout
-
 $ git pull
 \end_layout
 
@@ -11849,7 +11814,6 @@ inline true
 status open
 
 \begin_layout Plain Layout
-
 $ git pull --rebase
 \end_layout
 
@@ -12380,11 +12344,22 @@ request
 \end_inset
 
  
-\begin_inset CommandInset nomenclature
-LatexCommand nomenclature
-symbol "PR"
-description "Pull Request"
-literal "true"
+\begin_inset Nomenclature
+status open
+
+\begin_layout Plain Layout
+PR
+\begin_inset Argument post:1
+status open
+
+\begin_layout Plain Layout
+Pull Request
+\end_layout
+
+\end_inset
+
+
+\end_layout
 
 \end_inset
 
@@ -12564,7 +12539,6 @@ Such as
 status open
 
 \begin_layout Plain Layout
-
 GitHub.com
 \end_layout
 
@@ -12575,7 +12549,6 @@ GitHub.com
 status open
 
 \begin_layout Plain Layout
-
 BitBucket.org
 \end_layout
 
@@ -13216,7 +13189,6 @@ status collapsed
 status open
 
 \begin_layout Plain Layout
-
 http://stackoverflow.com/questions/1304626/git-switch-branch-and-ignore-any-changes-without-committing
 \end_layout
 
@@ -13263,7 +13235,6 @@ inline true
 status open
 
 \begin_layout Plain Layout
-
 $ git init
 \end_layout
 
@@ -13278,7 +13249,6 @@ inline true
 status open
 
 \begin_layout Plain Layout
-
 $ git branch -m master new_branch_name
 \end_layout
 
@@ -14598,11 +14568,22 @@ name "DAG"
 \end_inset
 
  
-\begin_inset CommandInset nomenclature
-LatexCommand nomenclature
-symbol "DAG"
-description "Directed acyclic graph"
-literal "true"
+\begin_inset Nomenclature
+status open
+
+\begin_layout Plain Layout
+DAG
+\begin_inset Argument post:1
+status open
+
+\begin_layout Plain Layout
+Directed acyclic graph
+\end_layout
+
+\end_inset
+
+
+\end_layout
 
 \end_inset
 
@@ -14699,11 +14680,22 @@ SHA-1
 \end_inset
 
 
-\begin_inset CommandInset nomenclature
-LatexCommand nomenclature
-symbol "SHA-1"
-description "Secure Hash Algorithm 1"
-literal "true"
+\begin_inset Nomenclature
+status open
+
+\begin_layout Plain Layout
+SHA-1
+\begin_inset Argument post:1
+status open
+
+\begin_layout Plain Layout
+Secure Hash Algorithm 1
+\end_layout
+
+\end_inset
+
+
+\end_layout
 
 \end_inset
 
@@ -14908,7 +14900,6 @@ inline true
 status open
 
 \begin_layout Plain Layout
-
 $ git init --bare
 \end_layout
 
@@ -14923,7 +14914,6 @@ inline true
 status open
 
 \begin_layout Plain Layout
-
 $ git clone --bare
 \end_layout
 
@@ -14938,7 +14928,6 @@ status collapsed
 status open
 
 \begin_layout Plain Layout
-
 https://www.git-tower.com/learn/git/ebook/en/command-line/remote-repositories/introduction#start
 \end_layout
 
@@ -14949,7 +14938,6 @@ https://www.git-tower.com/learn/git/ebook/en/command-line/remote-repositories/in
 status open
 
 \begin_layout Plain Layout
-
 http://www.saintsjd.com/2011/01/what-is-a-bare-git-repository/
 \end_layout
 
@@ -15011,7 +14999,6 @@ status open
 status open
 
 \begin_layout Plain Layout
-
 https://graphite.dev/guides/git-orphan-branches
 \end_layout
 
@@ -15031,7 +15018,6 @@ inline true
 status open
 
 \begin_layout Plain Layout
-
 $ git checkout --orphan new_branch_name
 \end_layout
 
@@ -15107,58 +15093,47 @@ inline false
 status open
 
 \begin_layout Plain Layout
-
 $ git status
 \end_layout
 
 \begin_layout Plain Layout
-
 # On branch contact-form
 \end_layout
 
 \begin_layout Plain Layout
-
 # You have unmerged paths.
 \end_layout
 
 \begin_layout Plain Layout
-
 #   (fix conflicts and run "git commit")
 \end_layout
 
 \begin_layout Plain Layout
-
 #
 \end_layout
 
 \begin_layout Plain Layout
-
 # Unmerged paths:
 \end_layout
 
 \begin_layout Plain Layout
-
 #   (use "git add <file>..." to mark resolution)
 \end_layout
 
 \begin_layout Plain Layout
-
 #
 \end_layout
 
 \begin_layout Plain Layout
-
 #       both modified:
    contact.html
 \end_layout
 
 \begin_layout Plain Layout
-
 #
 \end_layout
 
 \begin_layout Plain Layout
-
 no changes added to commit (use "git add" and/or "git commit -a")
 \end_layout
 
@@ -15433,7 +15408,6 @@ Check
 status open
 
 \begin_layout Plain Layout
-
 https://www.git-tower.com/learn/git/faq/restore-repo-to-previous-revision
 \end_layout
 
@@ -15451,7 +15425,6 @@ status open
 status open
 
 \begin_layout Plain Layout
-
 www.git-tower.com/learn/git/faq/detached-head-when-checkout-commit
 \end_layout
 
@@ -15480,7 +15453,6 @@ inline true
 status open
 
 \begin_layout Plain Layout
-
 $ git rm <filename>
 \end_layout
 
@@ -15498,7 +15470,6 @@ inline true
 status open
 
 \begin_layout Plain Layout
-
 $ git reset <filename>
 \end_layout
 
@@ -15555,7 +15526,6 @@ literal "true"
 status open
 
 \begin_layout Plain Layout
-
 http://gitimmersion.com
 \end_layout
 
@@ -15569,7 +15539,6 @@ http://gitimmersion.com
 status open
 
 \begin_layout Plain Layout
-
 https://yakiloo.com/getting-started-git/
 \end_layout
 
@@ -15583,7 +15552,6 @@ https://yakiloo.com/getting-started-git/
 status open
 
 \begin_layout Plain Layout
-
 http://ndpsoftware.com/git-cheatsheet.html
 \end_layout
 
@@ -15616,7 +15584,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 begin{appendices}
 \end_layout
@@ -15643,7 +15610,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 end{appendices}
 \end_layout
@@ -15666,13 +15632,11 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 phantomsection
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 renewcommand{
@@ -15736,13 +15700,11 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 phantomsection
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 addcontentsline{toc}{chapter}{Index}

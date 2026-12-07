@@ -1,5 +1,5 @@
-#LyX 2.4 created this file. For more info see https://www.lyx.org/
-\lyxformat 620
+#LyX 2.5 created this file. For more info see https://www.lyx.org/
+\lyxformat 643
 \begin_document
 \begin_header
 \save_transient_properties true
@@ -7,7 +7,6 @@
 \textclass report
 \begin_preamble
 \PassOptionsToPackage{hyphens}{url}
-
 \usepackage{pdflscape}
 \usepackage{multicol}
 \usepackage{appendix}
@@ -24,62 +23,49 @@
 \usepackage{chngcntr}
 \usepackage{realboxes}
 \usepackage{xpatch}
-
 %To correct enumerations corrupted by the enumitem package
 \setlist[enumerate,1]{label=\arabic*., ref=\arabic*}
 \setlist[enumerate,2]{label=\alph*., ref=\alph*}
 \setlist[enumerate,3]{label=\roman*., ref=\roman*}
-
 \DeclareCaptionFont{white}{\color{white}}
 \DeclareCaptionFormat{listing}{\colorbox{gray}{\parbox{\linewidth}{#1#2#3}}}
 \captionsetup[lstlisting]{format=listing,labelfont=white,textfont=white}
-
 %Improve the appearance of references to subcaption
 \renewcommand\thesubfigure{(\alph{subfigure})}
-
 \TOCLanguage{english}
-
 %To use symbols for footnotes
 %\renewcommand{\thefootnote}{\fnsymbol{footnote}}
 %To reset footnote numbering every page
 \counterwithin*{footnote}{page}
-
 %%Redefine the plain page style to avoid violating it at every \chapter{} command
 %\fancypagestyle{plain}{%
 %\fancyhf{} % clear all header and footer fields
 %\renewcommand{\headrulewidth}{0pt}
 %\renewcommand{\footrulewidth}{0pt}}
-
 %Redefine the plain page style which was destroyed by the arabi package to obtain roman page numbers for the front matter
 \fancypagestyle{plain}{%
 \fancyhf{} % clear all header and footer fields
 \cfoot{\textLR{\thepage}}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}}
-
 %For arabic page numbers
 \fancypagestyle{ArabicPlain}{%
 \fancyhf{} % clear all header and footer fields
 \cfoot{\I{\thepage}}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}}
-
 \allowdisplaybreaks
-
 % for correct jump positions whe clicking on a link to a float
 \usepackage[figure]{hypcap}
-
 % used to have extra space in table cells
 \@ifundefined{extrarowheight}
  {\usepackage{array}}{}
 \setlength{\extrarowheight}{2pt}
-
 % workaround for a makeindex bug,
 % see sec. "Index Entry Order"
 % only uncomment this when you are using makindex
-%\let\OrgIndex\index 
+%\let\OrgIndex\index
 %\renewcommand*{\index}[1]{\OrgIndex{#1}}
-
 \newcommand*{\blankpage}{%
   \begin{otherlanguage}{english}
     \vspace*{\fill}
@@ -92,7 +78,6 @@
   \end{otherlanguage}
   \clearpage
 }
-
 \newcommand*{\blankArabicPage}{%
   \begin{otherlanguage}{arabic}
     \vspace*{\fill}
@@ -104,25 +89,20 @@
   \end{otherlanguage}
   \clearpage
 }
-
 \newcommand*\cleartoleftpage{%
   \clearpage
   \ifodd\value{page}
     \blankArabicPage
   \fi
 }
-
 \newcommand*\plainClearToLeftPage{%
   \clearpage
   \ifodd\value{page}
-
     \vspace*{\fill}
 %    \hfill
     \vspace{\fill}
-
   \fi
 }
-
 %A more complex version that supports two-column
 %\makeatletter
 %\newcommand*{\cleartoleftpage}{%
@@ -137,7 +117,6 @@
 %  \fi
 %}
 %\makeatother
-
 \makeatletter
 \renewcommand*\cleardoublepage{\clearpage%
     \if@twoside
@@ -147,7 +126,6 @@
     \fi
 }
 \makeatother
-
 \makeatletter % Redefinition of Description List Items source: http://tex.stackexchange.com/a/1248/13552
 \let\orgdescriptionlabel\descriptionlabel
 \renewcommand*{\descriptionlabel}[1]{%
@@ -160,25 +138,19 @@
   \orgdescriptionlabel{#1}%
 }
 \makeatother
-
 %Solve a bug of not displaying \times symbol when writing arabic
 \DeclareRobustCommand{\timesr}{\fontfamily{artimes}\selectfont}
 \let\times\relax
 \DeclareMathSymbol{\times}{\mathbin}{symbols}{"02}
-
 %Solve a bug of not displaying \omega symbol when writing arabic
 \DeclareRobustCommand{\omegar}{\fontfamily{aromega}\selectfont}
 \let\omega\relax
 \DeclareMathSymbol{\omega}{\mathord}{letters}{"21}
-
 \let\mySection\section\renewcommand{\section}{\suppressfloats[t]\mySection}
-
 \let\mySubSection\subsection\renewcommand{\subsection}{\suppressfloats[t]\mySubSection}
-
 \makeatletter
 \xpretocmd\lstinline{\Colorbox{lightgray}\bgroup\appto\lst@DeInit{\egroup}}{}{}
 \makeatother
-
 %To organize the nomenclature in two columns
 \renewcommand*\nompreamble{
 \setlength{\columnsep}{15mm}
@@ -253,11 +225,19 @@ enumitem
 \use_indices false
 \paperorientation portrait
 \suppress_date false
-\justification true
-\use_refstyle 1
+\justification default
+\crossref_package refstyle
 \use_formatted_ref 0
 \use_minted 0
 \use_lineno 0
+\backgroundcolor none
+\fontcolor none
+\notefontcolor lightgray
+\boxbgcolor red
+\table_border_color default
+\table_odd_row_color default
+\table_even_row_color default
+\table_alt_row_colors_start 1
 \branch Arabic
 \selected 1
 \filename_suffix 0
@@ -298,6 +278,7 @@ enumitem
 \html_be_strict false
 \docbook_table_output 0
 \docbook_mathml_prefix 1
+\docbook_mathml_version 0
 \end_header
 
 \begin_body
@@ -332,7 +313,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 cleartoleftpage
 \end_layout
@@ -343,7 +323,6 @@ cleartoleftpage
 
 \begin_layout Plain Layout
 
-
 \backslash
 pagestyle{ArabicPlain}
 \end_layout
@@ -353,7 +332,6 @@ pagestyle{ArabicPlain}
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 phantomsection
@@ -370,7 +348,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 addcontentsline{toc}{chapter}{
 \end_layout
@@ -386,7 +363,6 @@ addcontentsline{toc}{chapter}{
 status open
 
 \begin_layout Plain Layout
-
 }%
 \end_layout
 
@@ -401,20 +377,17 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 makeatletter
 \end_layout
 
 \begin_layout Plain Layout
 
-
 \backslash
 @openrightfalse
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 makeatother
@@ -549,13 +522,11 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 thispagestyle{ArabicPlain}
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 afterpage{
@@ -565,13 +536,11 @@ thispagestyle{empty}}
 
 \begin_layout Plain Layout
 
-
 \backslash
 cleartoleftpage
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 pagestyle{empty}
@@ -1221,7 +1190,6 @@ status collapsed
 
 \begin_layout Plain Layout
 
-
 \backslash
 noboundary
 \end_layout
@@ -1367,7 +1335,6 @@ status collapsed
 
 \begin_layout Plain Layout
 
-
 \backslash
 noboundary
 \end_layout
@@ -1410,7 +1377,6 @@ status collapsed
 
 \begin_layout Plain Layout
 
-
 \backslash
 noboundary
 \end_layout
@@ -1428,7 +1394,6 @@ noboundary
 status collapsed
 
 \begin_layout Plain Layout
-
 
 \backslash
 noboundary
@@ -1471,7 +1436,6 @@ noboundary
 status collapsed
 
 \begin_layout Plain Layout
-
 
 \backslash
 noboundary
@@ -1537,7 +1501,6 @@ noboundary
 status collapsed
 
 \begin_layout Plain Layout
-
 
 \backslash
 noboundary
@@ -1974,7 +1937,6 @@ Git
 status open
 
 \begin_layout Plain Layout
-
 %
 \backslash
 afterpage{
@@ -1988,7 +1950,6 @@ thispagestyle{empty}}
 
 \begin_layout Plain Layout
 
-
 \backslash
 cleartoleftpage
 \end_layout
@@ -1998,7 +1959,6 @@ cleartoleftpage
 \end_layout
 
 \begin_layout Plain Layout
-
 %
 \backslash
 pagestyle{empty}
@@ -2019,7 +1979,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 setlength{
 \backslash
@@ -2037,7 +1996,6 @@ columnseprule}{0pt}
 status open
 
 \begin_layout Plain Layout
-
 
 \backslash
 begin{centering}%
@@ -2061,7 +2019,6 @@ begin{centering}%
 status open
 
 \begin_layout Plain Layout
-
 
 \backslash
 noboundary
@@ -2177,7 +2134,7 @@ noboundary
 \begin_inset VSpace 1cm
 \end_inset
 
- ماجستير العلوم
+ماجستير العلوم
 \end_layout
 
 \begin_layout Standard
@@ -2213,7 +2170,6 @@ noboundary
 status open
 
 \begin_layout Plain Layout
-
 
 \backslash
 end{centering}
@@ -2273,7 +2229,6 @@ end{centering}
 status collapsed
 
 \begin_layout Plain Layout
-
 
 \backslash
 noboundary
@@ -2342,7 +2297,6 @@ status collapsed
 
 \begin_layout Plain Layout
 
-
 \backslash
 noboundary
 \end_layout
@@ -2360,7 +2314,6 @@ noboundary
 status collapsed
 
 \begin_layout Plain Layout
-
 
 \backslash
 noboundary
@@ -2429,7 +2382,6 @@ status collapsed
 
 \begin_layout Plain Layout
 
-
 \backslash
 noboundary
 \end_layout
@@ -2483,7 +2435,6 @@ noboundary
 status open
 
 \begin_layout Plain Layout
-
 
 \backslash
 begin{centering}%
@@ -2546,7 +2497,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 cleartoleftpage
 \end_layout
@@ -2569,7 +2519,6 @@ cleartoleftpage
 status collapsed
 
 \begin_layout Plain Layout
-
 
 \backslash
 noboundary
@@ -2685,7 +2634,7 @@ noboundary
 \begin_inset VSpace 1cm
 \end_inset
 
- ماجستير العلوم
+ماجستير العلوم
 \end_layout
 
 \begin_layout Standard
@@ -2754,7 +2703,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 centering
 \end_layout
@@ -2776,7 +2724,6 @@ centering
 status collapsed
 
 \begin_layout Plain Layout
-
 
 \backslash
 noboundary
@@ -2902,7 +2849,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 centering
 \end_layout
@@ -2924,7 +2870,6 @@ centering
 status collapsed
 
 \begin_layout Plain Layout
-
 
 \backslash
 noboundary
@@ -3063,7 +3008,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 centering
 \end_layout
@@ -3085,7 +3029,6 @@ centering
 status collapsed
 
 \begin_layout Plain Layout
-
 
 \backslash
 noboundary
@@ -3247,7 +3190,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 cleartoleftpage
 \end_layout
@@ -3261,7 +3203,7 @@ cleartoleftpage
 \noindent
 \begin_inset Graphics
 	filename FE-Logo.png
-	special height=3cm
+	height 3cm
 
 \end_inset
 
@@ -3272,7 +3214,7 @@ cleartoleftpage
 
 \begin_inset Graphics
 	filename CU-Pharonic Logo2.png
-	special height=3cm
+	height 3cm
 
 \end_inset
 
@@ -3299,7 +3241,6 @@ cleartoleftpage
 status collapsed
 
 \begin_layout Plain Layout
-
 
 \backslash
 noboundary
@@ -3389,17 +3330,14 @@ noboundary
 \end_inset
 
 كجزء من متطلبات الحصول على درجة
-\end_layout
+\begin_inset Newline newline
+\end_inset
 
-\begin_layout Standard
-\noindent
 
-\size large
-\lang arabic_arabi
 \begin_inset VSpace 1cm
 \end_inset
 
- ماجستير العلوم
+ماجستير العلوم
 \end_layout
 
 \begin_layout Standard
@@ -3420,6 +3358,9 @@ noboundary
 
 \begin_layout Standard
 \noindent
+
+\size large
+\lang arabic_arabi
 \begin_inset VSpace vfill
 \end_inset
 
@@ -3477,7 +3418,6 @@ noboundary
 status open
 
 \begin_layout Plain Layout
-
 
 \backslash
 par
