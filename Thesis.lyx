@@ -128,14 +128,22 @@
 }
 \makeatother
 \makeatletter % Redefinition of Description List Items source: http://tex.stackexchange.com/a/1248/13552
+%A \ref to a description item prints the item's label text.
+%The enumitem module passes \enit@align{\enit@format{<label>}} to \descriptionlabel, and \enit@align
+%expands to \nobreak<label>\hfil. Expanding that into \@currentlabel put an \hfil into every \ref to a
+%description item, which opened a large gap after the reference in justified lines.
+%So the label text is captured with \enit@align and \enit@format reduced to their argument.
 \let\orgdescriptionlabel\descriptionlabel
 \renewcommand*{\descriptionlabel}[1]{%
-  \let\orglabel\label
-  \let\label\@gobble
+  \begingroup
+    \let\label\@gobble
+    \let\index\@gobble
+    \let\enit@align\@firstofone
+    \let\enit@format\@firstofone
+    \protected@xdef\desc@currentlabel{#1}%
+  \endgroup
   \phantomsection
-  \protected@edef\@currentlabel{#1}%
-  %\edef\@currentlabelname{#1}%
-  \let\label\orglabel
+  \let\@currentlabel\desc@currentlabel
   \orgdescriptionlabel{#1}%
 }
 \makeatother
@@ -157,12 +165,44 @@
 \setcounter{topnumber}{3}
 \setcounter{bottomnumber}{2}
 \setcounter{totalnumber}{4}
-%The following patch is disabled: with listings v1.10+ (TeX Live 2024 onwards) xpatch cannot patch \lstinline
-%and the line stops the compilation with "Text line contains an invalid character" errors.
-%(With older versions the patch silently did nothing, and \Colorbox was never defined.)
-%\makeatletter
-%\xpretocmd\lstinline{\Colorbox{lightgray}\bgroup\appto\lst@DeInit{\egroup}}{}{}
-%\makeatother
+%Gray background for inline listings (\lstinline, which LyX uses for inline listings).
+%The old patch \xpretocmd\lstinline{\Colorbox{lightgray}\bgroup\appto\lst@DeInit{\egroup}}{}{} cannot work:
+%listings defines \lstinline with a ^^@ character of catcode 1, which xpatch re-reads as an invalid character.
+%Instead, listings' own hooks are used: only \lstinline runs the TextStyle hook, so displayed listings are
+%not affected. The code is typeset into a box (no line break inside, baseline kept) and printed on a
+%gray background. The box keeps the code left-to-right inside Arabic (right-to-left) paragraphs too.
+%A warning is written to the log if listings is missing or if an inline listing did not get its background.
+\makeatletter
+\@ifpackageloaded{listings}{%
+  \newsavebox\lstbg@box
+  \newcount\lstbg@started
+  \newcount\lstbg@boxed
+  \newif\iflstbg@inline
+  \let\lstbg@active\relax
+  \lst@AddToHook{TextStyle}{\global\lstbg@inlinetrue\global\advance\lstbg@started\@ne}%
+  \lst@AddToHook{Init}{%
+    \iflstbg@inline
+      \global\lstbg@inlinefalse
+      \let\lstbg@active\@empty
+      \setbox\lstbg@box\hbox\bgroup
+    \fi}%
+  \lst@AddToHook{DeInit}{%
+    \ifx\lstbg@active\@empty
+      \vrule\@width\z@\@height\fontcharht\font`\(\@depth\fontchardp\font`\(\relax
+      \egroup
+      \let\lstbg@active\relax
+      \global\advance\lstbg@boxed\@ne
+      {\fboxsep=1pt\relax\colorbox{lightgray}{\usebox\lstbg@box}}%
+    \fi}%
+  \AtEndDocument{%
+    \ifnum\lstbg@started=\lstbg@boxed\else
+      \PackageWarningNoLine{Thesis preamble}{Only \the\lstbg@boxed\space of \the\lstbg@started\space
+        inline listings got the gray background.\MessageBreak The listings hooks may have changed}%
+    \fi}%
+}{%
+  \PackageWarningNoLine{Thesis preamble}{listings is not loaded: inline listings get no gray background}%
+}
+\makeatother
 %To organize the nomenclature in two columns
 \renewcommand*\nompreamble{
 \setlength{\columnsep}{15mm}

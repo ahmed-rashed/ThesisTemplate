@@ -94,14 +94,22 @@
 }
 \makeatother
 \makeatletter % Redefinition of Description List Items source: http://tex.stackexchange.com/a/1248/13552
+%A \ref to a description item prints the item's label text.
+%The enumitem module passes \enit@align{\enit@format{<label>}} to \descriptionlabel, and \enit@align
+%expands to \nobreak<label>\hfil. Expanding that into \@currentlabel put an \hfil into every \ref to a
+%description item, which opened a large gap after the reference in justified lines.
+%So the label text is captured with \enit@align and \enit@format reduced to their argument.
 \let\orgdescriptionlabel\descriptionlabel
 \renewcommand*{\descriptionlabel}[1]{%
-  \let\orglabel\label
-  \let\label\@gobble
+  \begingroup
+    \let\label\@gobble
+    \let\index\@gobble
+    \let\enit@align\@firstofone
+    \let\enit@format\@firstofone
+    \protected@xdef\desc@currentlabel{#1}%
+  \endgroup
   \phantomsection
-  \protected@edef\@currentlabel{#1}%
-  %\edef\@currentlabelname{#1}%
-  \let\label\orglabel
+  \let\@currentlabel\desc@currentlabel
   \orgdescriptionlabel{#1}%
 }
 \makeatother
@@ -115,12 +123,44 @@
 \setcounter{topnumber}{3}
 \setcounter{bottomnumber}{2}
 \setcounter{totalnumber}{4}
-%The following patch is disabled: with listings v1.10+ (TeX Live 2024 onwards) xpatch cannot patch \lstinline
-%and the line stops the compilation with "Text line contains an invalid character" errors.
-%(With older versions the patch silently did nothing, and \Colorbox was never defined.)
-%\makeatletter
-%\xpretocmd\lstinline{\Colorbox{lightgray}\bgroup\appto\lst@DeInit{\egroup}}{}{}
-%\makeatother
+%Gray background for inline listings (\lstinline, which LyX uses for inline listings).
+%The old patch \xpretocmd\lstinline{\Colorbox{lightgray}\bgroup\appto\lst@DeInit{\egroup}}{}{} cannot work:
+%listings defines \lstinline with a ^^@ character of catcode 1, which xpatch re-reads as an invalid character.
+%Instead, listings' own hooks are used: only \lstinline runs the TextStyle hook, so displayed listings are
+%not affected. The code is typeset into a box (no line break inside, baseline kept) and printed on a
+%gray background. The box keeps the code left-to-right inside Arabic (right-to-left) paragraphs too.
+%A warning is written to the log if listings is missing or if an inline listing did not get its background.
+\makeatletter
+\@ifpackageloaded{listings}{%
+  \newsavebox\lstbg@box
+  \newcount\lstbg@started
+  \newcount\lstbg@boxed
+  \newif\iflstbg@inline
+  \let\lstbg@active\relax
+  \lst@AddToHook{TextStyle}{\global\lstbg@inlinetrue\global\advance\lstbg@started\@ne}%
+  \lst@AddToHook{Init}{%
+    \iflstbg@inline
+      \global\lstbg@inlinefalse
+      \let\lstbg@active\@empty
+      \setbox\lstbg@box\hbox\bgroup
+    \fi}%
+  \lst@AddToHook{DeInit}{%
+    \ifx\lstbg@active\@empty
+      \vrule\@width\z@\@height\fontcharht\font`\(\@depth\fontchardp\font`\(\relax
+      \egroup
+      \let\lstbg@active\relax
+      \global\advance\lstbg@boxed\@ne
+      {\fboxsep=1pt\relax\colorbox{lightgray}{\usebox\lstbg@box}}%
+    \fi}%
+  \AtEndDocument{%
+    \ifnum\lstbg@started=\lstbg@boxed\else
+      \PackageWarningNoLine{Thesis preamble}{Only \the\lstbg@boxed\space of \the\lstbg@started\space
+        inline listings got the gray background.\MessageBreak The listings hooks may have changed}%
+    \fi}%
+}{%
+  \PackageWarningNoLine{Thesis preamble}{listings is not loaded: inline listings get no gray background}%
+}
+\makeatother
 %To organize the nomenclature in two columns
 \renewcommand*\nompreamble{
 \setlength{\columnsep}{15mm}
@@ -2113,19 +2153,10 @@ https://github.com/ahmed-rashed/ThesisTemplate/archive/master.zip
  learn and dig for solutions by yourself.
  If you improved/corrected/debugged/extended this template,
  then please 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "clone"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -2168,19 +2199,10 @@ GPLv3 license.
 \end_inset
 
  send me your modifications as a 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "pullrequest"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -2194,19 +2216,10 @@ Also if you have suggestions,
  corrections,
  bugs or improvement,
  please send them a 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "pullrequest"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -9423,19 +9436,10 @@ Tips Using GitKraken
 
 \begin_layout Standard
 If you use 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "remote"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -9690,19 +9694,10 @@ name "fig:Git-sharing-work"
 \end_inset
 
 Git sharing work via 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "remote"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -9982,19 +9977,10 @@ working directory
 \end_inset
 
  normally contains the contents of the 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "HEAD"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -10005,10 +9991,6 @@ nolink "false"
 \begin_deeper
 \begin_layout Itemize
 Reverting to older 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "commit"
@@ -10016,25 +9998,11 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  replaces the 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "working_Directory"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -10042,10 +10010,6 @@ nolink "false"
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "checkout"
@@ -10053,16 +10017,7 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  a 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "branch"
@@ -10070,16 +10025,7 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  replaces the 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "working_Directory"
@@ -10087,16 +10033,7 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  with the snapshot of the 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "HEAD"
@@ -10104,25 +10041,11 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "commit"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -10212,19 +10135,10 @@ working copy
 \end_inset
 
 is a synonym to 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "working_Directory"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -10249,19 +10163,10 @@ working tree
 \end_inset
 
 is a synonym to 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "working_Directory"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -10281,10 +10186,6 @@ name "staging_area"
 \end_inset
 
  is generally a file in 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference ".git_directory"
@@ -10292,16 +10193,7 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  that stores information about what will be included into the next 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "commit"
@@ -10309,26 +10201,12 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
 .
  It is also called 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "index"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -10356,19 +10234,10 @@ index
 \end_inset
 
 is a synonym to 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "staging_area"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -10396,10 +10265,6 @@ stage
 \end_inset
 
  adds files to the 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "staging_area"
@@ -10407,26 +10272,12 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
 ,
  so that they are included in the next 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "commit"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -10436,10 +10287,6 @@ nolink "false"
 \begin_deeper
 \begin_layout Itemize
 Be warned that non-staged files may be removed (deleted) when checkingout a 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "branch"
@@ -10447,25 +10294,11 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  or reverting to older an 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "commit"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -10494,19 +10327,10 @@ add
 \end_inset
 
  is a synonym to 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "stage"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -10565,19 +10389,10 @@ commit
 \end_inset
 
  record a snapshot of the current state of the 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "staging_area"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -10621,19 +10436,10 @@ tag
 \end_inset
 
 is most typically used to mark a particular 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "commit"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -10661,10 +10467,6 @@ head
 \end_inset
 
  is a named reference to the last 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "commit"
@@ -10672,25 +10474,11 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  of a 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "branch"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -10718,19 +10506,10 @@ HEAD
 \end_inset
 
  is a named reference to 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "head"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -10745,19 +10524,10 @@ current
 \end_inset
 
  
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "branch"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -10800,10 +10570,6 @@ local
 \end_inset
 
  copy of a 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "remote"
@@ -10811,16 +10577,7 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "Repository"
@@ -10828,17 +10585,8 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
 ,
  including all of its 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "branch"
@@ -10847,9 +10595,6 @@ nolink "false"
 \end_inset
 
 es
-\end_layout
-
-\end_inset
 
 ,
 \end_layout
@@ -10885,10 +10630,6 @@ $ git pull
 \end_inset
 
  commands without specifying further arguments identifying targeted local and 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "remote"
@@ -10896,16 +10637,7 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "branch"
@@ -10914,9 +10646,6 @@ nolink "false"
 \end_inset
 
 es
-\end_layout
-
-\end_inset
 
 .
 \end_layout
@@ -10934,19 +10663,10 @@ local
 \end_inset
 
 -
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "remote"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -10959,19 +10679,10 @@ nolink "false"
 \end_inset
 
 ) 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "branch"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -10997,10 +10708,6 @@ local
 \end_inset
 
  branch corresponding to the 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "remote"
@@ -11009,9 +10716,6 @@ nolink "false"
 \end_inset
 
 ’s
-\end_layout
-
-\end_inset
 
  
 \begin_inset Flex Emph
@@ -11039,10 +10743,6 @@ $ git clone <remote-url>
 \end_inset
 
  automatically aliases 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "remote"
@@ -11050,16 +10750,7 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "Repository"
@@ -11067,25 +10758,11 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  as 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "origin"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -11094,10 +10771,6 @@ nolink "false"
 
 \begin_layout Itemize
 If you prefer another alias for the 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "remote"
@@ -11105,25 +10778,11 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "Repository"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -11192,19 +10851,10 @@ remote
 \begin_deeper
 \begin_layout Itemize
 Remote repository can be usual or 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "bare"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -11244,10 +10894,6 @@ local
 \end_inset
 
  repository using 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fetch"
@@ -11255,17 +10901,8 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
 ,
  
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "pull"
@@ -11273,25 +10910,11 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  and 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "push"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -11340,19 +10963,10 @@ name "fig:Basic--workflow"
 \end_inset
 
 Basic 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "remote"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -11454,19 +11068,10 @@ upstream
 \end_inset
 
  refers to the 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "remote"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -11496,19 +11101,10 @@ local
 \emph default
 ,
  as compared to 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "upstream"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -11536,19 +11132,10 @@ origin
 \end_inset
 
 is the default name assigned to 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "remote"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -11622,10 +11209,6 @@ local
 \end_inset
 
  
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "branch"
@@ -11633,17 +11216,8 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
 ,
  and hence the 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "working_Directory"
@@ -11651,17 +11225,8 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
 ,
  with the 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "upstream"
@@ -11669,25 +11234,11 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "branch"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -11729,10 +11280,6 @@ $ git pull
 
  performs two operations:
  (1) 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fetch"
@@ -11740,16 +11287,7 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  the 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "upstream"
@@ -11757,16 +11295,7 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "branch"
@@ -11774,25 +11303,11 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  updates and (2) 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "merge"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -11833,10 +11348,6 @@ $ git pull --rebase
 
  performs two operations:
  (1) 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fetch"
@@ -11844,16 +11355,7 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  the 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "upstream"
@@ -11861,16 +11363,7 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "branch"
@@ -11878,25 +11371,11 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  updates and (2) 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "rebase"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -11911,10 +11390,6 @@ local
 \end_inset
 
  
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "commit"
@@ -11922,16 +11397,7 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  on top of the 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "upstream"
@@ -11939,25 +11405,11 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "branch"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -11987,10 +11439,6 @@ push
 \end_inset
 
  uploads all the new 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "commit"
@@ -11999,9 +11447,6 @@ nolink "false"
 \end_inset
 
 s
-\end_layout
-
-\end_inset
 
  from the 
 \begin_inset Flex Emph
@@ -12024,10 +11469,6 @@ local
 \end_inset
 
  
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "branch"
@@ -12035,34 +11476,16 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  to the corresponding 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "upstream"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
  branch.
  If the 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "upstream"
@@ -12070,25 +11493,11 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "branch"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -12107,19 +11516,10 @@ local
 \end_inset
 
  
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "branch"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -12139,10 +11539,6 @@ push
  the push is rejected.
  In this case,
  you have to 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "pull"
@@ -12150,16 +11546,7 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  the 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "upstream"
@@ -12167,25 +11554,11 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "branch"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -12205,10 +11578,6 @@ local
 \end_inset
 
  repository does not have permission to 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "push"
@@ -12216,16 +11585,7 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  to 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "remote"
@@ -12233,26 +11593,12 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
 ,
  then 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "push"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -12267,19 +11613,10 @@ local
 \end_inset
 
  to 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "remote"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -12290,10 +11627,6 @@ nolink "false"
 local
 \emph default
  repository sends a 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "pullrequest"
@@ -12301,25 +11634,11 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  to the owner of the 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "remote"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -12380,28 +11699,15 @@ is a request from the owner of a
 local
 \emph default
  repository to the owner of the 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "remote"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
  repository to pull his changes.
  
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "remote"
@@ -12409,25 +11715,11 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
 's owner can use 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "diff"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -12441,10 +11733,6 @@ If the owner of the
 local
 \emph default
  repository has permission to 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "push"
@@ -12452,16 +11740,7 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  to 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "remote"
@@ -12469,26 +11748,12 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
 ,
  he can instead directly 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "push"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -12497,10 +11762,6 @@ nolink "false"
 local
 \emph default
  to 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "remote"
@@ -12508,28 +11769,14 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
 .
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "pullrequest"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -12596,10 +11843,6 @@ fetch
 \end_inset
 
  fetches 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "branch"
@@ -12608,9 +11851,6 @@ nolink "false"
 \end_inset
 
 es
-\end_layout
-
-\end_inset
 
 
 \begin_inset Note Note
@@ -12624,10 +11864,6 @@ status open
 \end_inset
 
  from a 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "remote"
@@ -12635,25 +11871,11 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "Repository"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -12674,10 +11896,6 @@ local
 \end_inset
 
  
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "branch"
@@ -12686,15 +11904,8 @@ nolink "false"
 \end_inset
 
 es
-\end_layout
-
-\end_inset
 
  or your 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "working_Directory"
@@ -12702,26 +11913,12 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
 .
  It just downloads data from the specified 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "remote"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -12736,19 +11933,10 @@ local
 \end_inset
 
  
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "Repository"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -12824,10 +12012,6 @@ branch
 \end_inset
 
 is a way to request a parallel and isolated 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "working_Directory"
@@ -12835,17 +12019,8 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
 ,
  
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "staging_area"
@@ -12853,25 +12028,11 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  and 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "commit"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -12900,10 +12061,6 @@ killer feature
  and switching back and forth between branches generally just as fast.
  Unlike many other VCSs,
  Git encourages workflows that 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "branch"
@@ -12911,25 +12068,11 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  and 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "merge"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -12941,19 +12084,10 @@ nolink "false"
 
 .
  A local branch that you create on your machine is kept private to you until you explicitly decide to publish it using 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "push"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -12982,19 +12116,10 @@ checkout
 \end_inset
 
  a 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "branch"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -13011,10 +12136,6 @@ status open
 
 \begin_layout Plain Layout
 Non 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "commit"
@@ -13022,17 +12143,8 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
 ted,
  
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "stage"
@@ -13040,35 +12152,17 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
 d or 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "stash"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
 ed files may be removed (deleted).
  Therefore,
  it is advisable to 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "commit"
@@ -13076,16 +12170,7 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
 /
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "stage"
@@ -13093,25 +12178,11 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
 /
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "stash"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -13121,10 +12192,6 @@ nolink "false"
 \end_inset
 
  the 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "working_Directory"
@@ -13132,16 +12199,7 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  with the snapshot of the 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "head"
@@ -13149,16 +12207,7 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  of this branch and update the 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "staging_area"
@@ -13166,25 +12215,11 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  and 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "HEAD"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -13290,19 +12325,10 @@ merge
 \end_inset
 
  tries to merge a 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "branch"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -13327,10 +12353,6 @@ local
 \end_inset
 
  
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "branch"
@@ -13338,18 +12360,9 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
 .
  As a result,
  it creates a merge 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "commit"
@@ -13357,16 +12370,7 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  combining both 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "branch"
@@ -13375,9 +12379,6 @@ nolink "false"
 \end_inset
 
 es
-\end_layout
-
-\end_inset
 
 .
 \end_layout
@@ -13404,10 +12405,6 @@ current
 \end_inset
 
  
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "working_Directory"
@@ -13415,27 +12412,13 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
 .
  Therefore,
  
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "stash"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -13463,10 +12446,6 @@ merge
 \end_inset
 
  integrates a 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "branch"
@@ -13474,17 +12453,8 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
 ;
  not individual 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "commit"
@@ -13493,19 +12463,12 @@ nolink "false"
 \end_inset
 
 s
-\end_layout
-
-\end_inset
 
 
 \end_layout
 
 \begin_layout Itemize
 If the 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "branch"
@@ -13513,16 +12476,7 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  to be merged happens to be descendant of 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "HEAD"
@@ -13530,17 +12484,8 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
 ,
  
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "merge"
@@ -13548,16 +12493,7 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  will automatically perform 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fast-forward"
@@ -13565,25 +12501,11 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "merge"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -13601,10 +12523,6 @@ nolink "false"
 
 \begin_layout Itemize
 If the merged 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "branch"
@@ -13613,9 +12531,6 @@ nolink "false"
 \end_inset
 
 es
-\end_layout
-
-\end_inset
 
  changed the same lines in that same file,
  or if one deleted it while the other modified it,
@@ -13695,10 +12610,6 @@ local
 \end_inset
 
  
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "branch"
@@ -13706,25 +12617,11 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  - and not on 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "remote"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -13797,10 +12694,6 @@ name "merge_vs_rebase"
 \end_inset
 
 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "merge"
@@ -13808,25 +12701,11 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  versus 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "rebase"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -13883,19 +12762,10 @@ rebase
 \end_inset
 
  commits that have already been published to 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "remote"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -13932,10 +12802,6 @@ forward
 \end_inset
 
  is a special type of 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "merge"
@@ -13943,16 +12809,7 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  that can occur while merging a 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "branch"
@@ -13960,16 +12817,7 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  that happens to be descendant of 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "HEAD"
@@ -13977,27 +12825,13 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
 .
  In this case,
  
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "merge"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -14006,7 +12840,12 @@ nolink "false"
 status open
 
 \begin_layout Plain Layout
-merge 
+merge
+\end_layout
+
+\end_inset
+
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "commit"
@@ -14014,18 +12853,9 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
 .
  Instead,
  
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "merge"
@@ -14033,16 +12863,7 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  will 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "rebase"
@@ -14050,25 +12871,11 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  the merged branch on top of 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "HEAD"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -14083,10 +12890,6 @@ nolink "false"
 
 .
  This is simply performed in this case just by pointing 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "HEAD"
@@ -14094,25 +12897,11 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  to the 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "head"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -14163,10 +12952,6 @@ name "fast_forward_merge"
 \end_inset
 
 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fast-forward"
@@ -14174,25 +12959,11 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "merge"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -14231,27 +13002,14 @@ stash
 \end_inset
 
  saves your 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "working_Directory"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
  modifications away and reverts the 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "working_Directory"
@@ -14259,16 +13017,7 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  to match the 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "HEAD"
@@ -14276,34 +13025,16 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "commit"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
 .
  This is needed in case your modifications are not yet ready for a 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "commit"
@@ -14311,26 +13042,12 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
 ,
  while you are interrupted with another job that will overwrite the 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "working_Directory"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -14343,10 +13060,6 @@ nolink "false"
 status open
 
 \begin_layout Itemize
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "checkout"
@@ -14357,16 +13070,7 @@ nolink "false"
 
 \end_layout
 
-\end_inset
-
-
-\end_layout
-
 \begin_layout Itemize
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "merge"
@@ -14377,16 +13081,7 @@ nolink "false"
 
 \end_layout
 
-\end_inset
-
-
-\end_layout
-
 \begin_layout Itemize
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "rebase"
@@ -14397,25 +13092,11 @@ nolink "false"
 
 \end_layout
 
-\end_inset
-
-
-\end_layout
-
 \begin_layout Itemize
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "pull"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -14440,10 +13121,6 @@ stash
 \end_inset
 
  can do the trick by saving your modifications and resetting the 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "working_Directory"
@@ -14451,27 +13128,13 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  so that you can safely start a new side job.
  After finishing the side job,
  you can restore (
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "pop"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -14500,10 +13163,6 @@ pop
 \end_inset
 
 restores stashed modifications on top of the 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "working_Directory"
@@ -14511,27 +13170,13 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
 ,
  i.e.,
  do the inverse 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "stash"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -14616,19 +13261,10 @@ Directed acyclic graph.
 \end_deeper
 \begin_layout Description
 resolve is fixing up manually what a failed automatic 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "merge"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -14723,19 +13359,10 @@ name "submodule"
 \end_inset
 
  is a repository inside another repository (the latter of which is called 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "superproject"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -14751,19 +13378,10 @@ name "superproject"
 \end_inset
 
  is a repository that references repositories of other projects in its working tree as 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "submodule"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -14839,19 +13457,10 @@ bare
 \end_inset
 
  repository is intended to be solely used as a 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "remote"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -14861,10 +13470,6 @@ nolink "false"
  but rather for sharing and exchanging code between developers.
  Hence,
  a bare repository contains no 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "working_Directory"
@@ -14872,25 +13477,11 @@ nolink "false"
 
 \end_inset
 
-
-\end_layout
-
-\end_inset
-
  and stores git version history in the root folder of the repository instead of in a 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference ".git_directory"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -15312,19 +13903,10 @@ Diff of Complex Text Files of non-text files
 \begin_layout Standard
 One essential operation of version control is to identify the differences between different versions of a file.
  By default this is performed by the 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "diff"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -15333,19 +13915,10 @@ nolink "false"
 
 \begin_layout Standard
 While 
-\begin_inset Flex Emph
-status open
-
-\begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "diff"
 nolink "false"
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
