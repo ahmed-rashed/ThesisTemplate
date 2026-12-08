@@ -229,6 +229,18 @@
     \let\rmdefault\thesis@latinrm
     \ifx\f@family\thesis@arabicrm\fontfamily{\rmdefault}\selectfont\fi
   \fi}
+% English (left-to-right) text inside Arabic: LyX writes it as \textLR{...} without leaving Arabic, and
+% arabi's \textLR only switches the encoding, so it stayed in Computer Modern. Inside Arabic, \textLR now
+% also selects the English font (Termes). The same applies to the page numbers \textLR{\thepage} printed
+% on pages broken inside Arabic text. Hindi numerals (\I{...}, ArabicPlain style) are not affected.
+\let\thesis@textLR\textLR
+\protected\def\thesis@latinfont{%
+  \ifthesis@inarabic\ifx\f@family\thesis@arabicrm
+    \let\rmdefault\thesis@latinrm\fontfamily{\rmdefault}\selectfont
+  \fi\fi}
+\def\textLR#1{\thesis@textLR{\thesis@latinfont#1}}
+% PDF bookmarks keep only the text of \textLR{...}.
+\ifdefined\pdfstringdefDisableCommands\pdfstringdefDisableCommands{\let\textLR\@firstofone}\fi
 \makeatother
 % Lists of figures/tables: do not record language changes in them. Otherwise a figure or table that
 % floats in just after Arabic text gets a right-to-left entry in the English List of Figures/Tables,
