@@ -212,8 +212,24 @@
 \renewcommand*\nompostamble{\end{multicols}}
 % Arabic text: keep arabi's own Arabic fonts (AlMohanad/AlMateen) although English uses TeX Gyre Termes (qtm).
 % Without this, arabi finds no Arabic shapes for qtm and falls back to one font for everything.
-\addto\extrasarabic{\renewcommand{\rmdefault}{cmr}\fontfamily{cmr}\selectfont}
-\addto\noextrasarabic{\renewcommand{\rmdefault}{qtm}}
+% Leaving Arabic must also switch the current font back, not only \rmdefault: after
+% \selectlanguage{english} (which LyX writes after every Arabic paragraph) the text otherwise stays in
+% Computer Modern (cmr) up to the next \normalfont, e.g. from Sec. "Arabic Support" to the end of the document.
+\makeatletter
+\newif\ifthesis@inarabic
+\def\thesis@arabicrm{cmr}
+\addto\extrasarabic{%
+  \ifthesis@inarabic\else\let\thesis@latinrm\rmdefault\fi
+  \thesis@inarabictrue
+  \let\rmdefault\thesis@arabicrm
+  \fontfamily{\rmdefault}\selectfont}
+\addto\noextrasarabic{%
+  \ifthesis@inarabic
+    \thesis@inarabicfalse
+    \let\rmdefault\thesis@latinrm
+    \ifx\f@family\thesis@arabicrm\fontfamily{\rmdefault}\selectfont\fi
+  \fi}
+\makeatother
 % Lists of figures/tables: do not record language changes in them. Otherwise a figure or table that
 % floats in just after Arabic text gets a right-to-left entry in the English List of Figures/Tables,
 % printed with missing letters, and its hyperlink stops pdflatex ("pdf_link_stack empty").
