@@ -64,8 +64,9 @@
 % workaround for a makeindex bug,
 % see sec. "Index Entry Order"
 % only uncomment this when you are using makindex
-%\let\OrgIndex\index
-%\renewcommand*{\index}[1]{\OrgIndex{#1}}
+% (enabled: the index processor is makeindex, which LyX 2.5 runs without asking for authorization)
+\let\OrgIndex\index
+\renewcommand*{\index}[1]{\OrgIndex{#1}}
 \newcommand*{\blankpage}{%
   \begin{otherlanguage}{english}
     \vspace*{\fill}
@@ -146,11 +147,22 @@
 \DeclareRobustCommand{\omegar}{\fontfamily{aromega}\selectfont}
 \let\omega\relax
 \DeclareMathSymbol{\omega}{\mathord}{letters}{"21}
-\let\mySection\section\renewcommand{\section}{\suppressfloats[t]\mySection}
-\let\mySubSection\subsection\renewcommand{\subsection}{\suppressfloats[t]\mySubSection}
-\makeatletter
-\xpretocmd\lstinline{\Colorbox{lightgray}\bgroup\appto\lst@DeInit{\egroup}}{}{}
-\makeatother
+%Float placement: allow floats here/top/bottom/float-page and relax the space limits,
+%so that figures and tables stay close to where they are first cited.
+%(The old \suppressfloats[t] at every section/subsection pushed floats away from their citations.)
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.5}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+%The following patch is disabled: with listings v1.10+ (TeX Live 2024 onwards) xpatch cannot patch \lstinline
+%and the line stops the compilation with "Text line contains an invalid character" errors.
+%(With older versions the patch silently did nothing, and \Colorbox was never defined.)
+%\makeatletter
+%\xpretocmd\lstinline{\Colorbox{lightgray}\bgroup\appto\lst@DeInit{\egroup}}{}{}
+%\makeatother
 %To organize the nomenclature in two columns
 \renewcommand*\nompreamble{
 \setlength{\columnsep}{15mm}
@@ -158,6 +170,14 @@
 \begin{multicols}{2}
 }
 \renewcommand*\nompostamble{\end{multicols}}
+% Arabic text: keep arabi's own Arabic fonts (AlMohanad/AlMateen) although English uses TeX Gyre Termes (qtm).
+% Without this, arabi finds no Arabic shapes for qtm and falls back to one font for everything.
+\addto\extrasarabic{\renewcommand{\rmdefault}{cmr}\fontfamily{cmr}\selectfont}
+\addto\noextrasarabic{\renewcommand{\rmdefault}{qtm}}
+% Lists of figures/tables: do not record language changes in them. Otherwise a figure or table that
+% floats in just after Arabic text gets a right-to-left entry in the English List of Figures/Tables,
+% printed with missing letters, and its hyperlink stops pdflatex ("pdf_link_stack empty").
+\def\BabelContentsFiles{toc}
 \end_preamble
 \options hyphens,openright,refpage,intoc,bibliography=totoc
 \use_default_options true
@@ -191,8 +211,8 @@ enumitem
 \default_output_format default
 \output_sync 0
 \bibtex_command default
-\index_command default
-\float_placement t
+\index_command makeindex -c -q
+\float_placement htbp
 \paperfontsize 12
 \spacing single
 \use_hyperref true
@@ -314,7 +334,7 @@ status open
 \begin_layout Plain Layout
 
 \backslash
-cleartoleftpage
+clearpage
 \end_layout
 
 \begin_layout Plain Layout
@@ -325,6 +345,31 @@ cleartoleftpage
 
 \backslash
 pagestyle{ArabicPlain}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+fancypagestyle{plain}{
+\backslash
+fancyhf{}
+\backslash
+cfoot{
+\backslash
+I{
+\backslash
+thepage}}
+\backslash
+renewcommand{
+\backslash
+headrulewidth}{0pt}}% Arabic part:
+ Hindi numerals also on chapter-opening pages
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+cleartoleftpage
 \end_layout
 
 \begin_layout Plain Layout

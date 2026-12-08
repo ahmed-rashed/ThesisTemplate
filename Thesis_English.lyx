@@ -47,8 +47,9 @@
 % workaround for a makeindex bug,
 % see sec. "Index Entry Order"
 % only uncomment this when you are using makindex
-%\let\OrgIndex\index
-%\renewcommand*{\index}[1]{\OrgIndex{#1}}
+% (enabled: the index processor is makeindex, which LyX 2.5 runs without asking for authorization)
+\let\OrgIndex\index
+\renewcommand*{\index}[1]{\OrgIndex{#1}}
 \newcommand*{\blankpage}{%
   \begin{otherlanguage}{english}
     \vspace*{\fill}
@@ -104,11 +105,22 @@
   \orgdescriptionlabel{#1}%
 }
 \makeatother
-\let\mySection\section\renewcommand{\section}{\suppressfloats[t]\mySection}
-\let\mySubSection\subsection\renewcommand{\subsection}{\suppressfloats[t]\mySubSection}
-\makeatletter
-\xpretocmd\lstinline{\Colorbox{lightgray}\bgroup\appto\lst@DeInit{\egroup}}{}{}
-\makeatother
+%Float placement: allow floats here/top/bottom/float-page and relax the space limits,
+%so that figures and tables stay close to where they are first cited.
+%(The old \suppressfloats[t] at every section/subsection pushed floats away from their citations.)
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.5}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+%The following patch is disabled: with listings v1.10+ (TeX Live 2024 onwards) xpatch cannot patch \lstinline
+%and the line stops the compilation with "Text line contains an invalid character" errors.
+%(With older versions the patch silently did nothing, and \Colorbox was never defined.)
+%\makeatletter
+%\xpretocmd\lstinline{\Colorbox{lightgray}\bgroup\appto\lst@DeInit{\egroup}}{}{}
+%\makeatother
 %To organize the nomenclature in two columns
 \renewcommand*\nompreamble{
 \setlength{\columnsep}{15mm}
@@ -149,8 +161,8 @@ enumitem
 \default_output_format default
 \output_sync 0
 \bibtex_command default
-\index_command default
-\float_placement t
+\index_command makeindex -c -q
+\float_placement htbp
 \paperfontsize 12
 \spacing single
 \use_hyperref true
@@ -3318,7 +3330,7 @@ begin{landscape}% Landscape page
 
 \begin_layout Standard
 \begin_inset Float figure
-placement tp
+placement document
 alignment document
 wide false
 sideways false
@@ -3437,7 +3449,7 @@ status open
 
 \begin_layout Standard
 \begin_inset Float figure
-placement tp
+placement document
 alignment document
 wide false
 sideways false
@@ -4220,7 +4232,7 @@ continuously
 \end_deeper
 \begin_layout Standard
 \begin_inset Float figure
-placement tp
+placement document
 alignment document
 wide false
 sideways false
@@ -6765,7 +6777,7 @@ Raster graphics
 
 \begin_layout Standard
 \begin_inset Float figure
-placement tp
+placement document
 alignment document
 wide false
 sideways false
@@ -7083,7 +7095,7 @@ end{leftfullpage}
 
 \begin_layout Standard
 \begin_inset Float figure
-placement tp
+placement document
 alignment document
 wide false
 sideways false
@@ -9102,7 +9114,7 @@ Centralized versus decentralized VCS
 
 
 \begin_inset Float figure
-placement tp
+placement document
 alignment document
 wide false
 sideways false
