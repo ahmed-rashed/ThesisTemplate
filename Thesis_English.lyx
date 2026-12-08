@@ -517,17 +517,6 @@ end{titlepage}
 \end_layout
 
 \begin_layout Standard
-\begin_inset CommandInset include
-LatexCommand input
-filename "CreatedBy.lyx"
-literal "true"
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
 \begin_inset Newpage cleardoublepage
 \end_inset
 
@@ -10594,9 +10583,7 @@ nolink "false"
 
 \end_inset
 
-es
-
-,
+es,
 \end_layout
 
 \begin_layout Enumerate
@@ -10645,9 +10632,7 @@ nolink "false"
 
 \end_inset
 
-es
-
-.
+es.
 \end_layout
 
 \end_inset
@@ -10715,9 +10700,7 @@ nolink "false"
 
 \end_inset
 
-’s
-
- 
+’s 
 \begin_inset Flex Emph
 status open
 
@@ -11446,9 +11429,7 @@ nolink "false"
 
 \end_inset
 
-s
-
- from the 
+s from the 
 \begin_inset Flex Emph
 status open
 
@@ -11851,8 +11832,6 @@ nolink "false"
 \end_inset
 
 es
-
-
 \begin_inset Note Note
 status open
 
@@ -11903,9 +11882,7 @@ nolink "false"
 
 \end_inset
 
-es
-
- or your 
+es or your 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "working_Directory"
@@ -12378,9 +12355,7 @@ nolink "false"
 
 \end_inset
 
-es
-
-.
+es.
 \end_layout
 
 \begin_deeper
@@ -12463,8 +12438,6 @@ nolink "false"
 \end_inset
 
 s
-
-
 \end_layout
 
 \begin_layout Itemize
@@ -12530,9 +12503,7 @@ nolink "false"
 
 \end_inset
 
-es
-
- changed the same lines in that same file,
+es changed the same lines in that same file,
  or if one deleted it while the other modified it,
  Git simply cannot know what is correct.
  Git will then mark the file as having a 
